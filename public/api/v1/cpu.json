@@ -1,0 +1,1246 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-29T10:07:09.181Z",
+  "machine": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCPUs": 5,
+    "cpuMax": "400000 100000",
+    "memoryMax": "17179869184",
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "python": "3.12.14"
+  },
+  "engine": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b7700/llama-b7700-bin-ubuntu-x64.tar.gz",
+    "sha256": "689caf4211ce1539238c96e9cde41fd4cd20dddd31cdbf91df7b6b88c2cdb59d",
+    "version": "7700 (707cbafca)",
+    "license": "MIT"
+  },
+  "protocol": {
+    "threads": 1,
+    "context": 1024,
+    "slots": 1,
+    "gpuLayers": 0,
+    "seed": 42,
+    "temperature": 0,
+    "cachePrompt": false,
+    "outputTokens": 32,
+    "repetitions": 24,
+    "warmups": 2,
+    "prompt": "Describe how rain forms, from evaporation to precipitation. Explain the process in five detailed paragraphs.",
+    "template": "<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "runnerSha256": "a3d995d67677a7ae4f29e8d5cba96aaa65fd349a6a6b071b9b509bed57dc3bd0",
+  "checks": [
+    {
+      "topic": "Arithmetic",
+      "text": "A shop has 9 trays with 16 buns each. It sells 37 buns and then receives 8 more. Return only the final number of buns as digits.",
+      "answer": "115"
+    },
+    {
+      "topic": "Extraction",
+      "text": "Read the log \"M4:ready | Z9:held | B2:ready | N7:sent\". Return only the ready IDs in log order, separated by a single comma with no spaces.",
+      "answer": "M4,B2"
+    },
+    {
+      "topic": "Ordering",
+      "text": "Vera finishes after Noah but before Asha. Ivo finishes before Noah. Return only the four names from first to last, joined by > with no spaces.",
+      "answer": "Ivo>Noah>Vera>Asha"
+    },
+    {
+      "topic": "Text editing",
+      "text": "Take the string paRk-57. Remove the hyphen, move both digits to the front in their original order, and uppercase all letters. Return only the result.",
+      "answer": "57PARK"
+    },
+    {
+      "topic": "Structured output",
+      "text": "Return one compact JSON object with keys \"red\" then \"blue\". Values must be numeric counts of each color in blue, red, blue, blue, red. No whitespace, code fences or commentary.",
+      "answer": "{\"red\":2,\"blue\":3}"
+    },
+    {
+      "topic": "Rule following",
+      "text": "Start at 12. For each of exactly three steps, halve the current number if even, otherwise add 5. Return only the final value as digits.",
+      "answer": "8"
+    }
+  ],
+  "runs": [
+    {
+      "weights": {
+        "repo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+        "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+        "license": "apache-2.0",
+        "file": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+        "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+        "bytes": 105454432
+      },
+      "build": "build: 7700 (707cbafca) with GNU 11.4.0 for Linux x86_64",
+      "backend": "libggml-cpu-zen4.so",
+      "warmups": [
+        {
+          "startedAt": "2026-12-29T10:07:11.016Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 188.108097,
+          "decodeMs": 1003.027961,
+          "tokensPerSecond": 30.906416575958247,
+          "serverPromptMs": 184.166,
+          "serverPredictedMs": 1003.937,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:12.209Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 196.991028,
+          "decodeMs": 858.966147,
+          "tokensPerSecond": 36.089897265765,
+          "serverPromptMs": 190.021,
+          "serverPredictedMs": 862.284,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        }
+      ],
+      "samples": [
+        {
+          "startedAt": "2026-12-29T10:07:13.265Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 192.728323,
+          "decodeMs": 1062.997544,
+          "tokensPerSecond": 29.16281432161051,
+          "serverPromptMs": 189.434,
+          "serverPredictedMs": 1062.244,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:14.522Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 139.152115,
+          "decodeMs": 675.394879,
+          "tokensPerSecond": 45.899074695234695,
+          "serverPromptMs": 133.162,
+          "serverPredictedMs": 676.244,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:15.336Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 195.899626,
+          "decodeMs": 1028.092262,
+          "tokensPerSecond": 30.152935826687507,
+          "serverPromptMs": 192.307,
+          "serverPredictedMs": 1027.911,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:16.561Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 275.032997,
+          "decodeMs": 864.573065,
+          "tokensPerSecond": 35.855847533256195,
+          "serverPromptMs": 268.077,
+          "serverPredictedMs": 864.887,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:17.701Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 204.880456,
+          "decodeMs": 801.827236,
+          "tokensPerSecond": 38.6616949489603,
+          "serverPromptMs": 202.062,
+          "serverPredictedMs": 802.06,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:18.708Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 238.923038,
+          "decodeMs": 705.388878,
+          "tokensPerSecond": 43.947389825446045,
+          "serverPromptMs": 235.773,
+          "serverPredictedMs": 707.045,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:19.652Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 140.900633,
+          "decodeMs": 903.877046,
+          "tokensPerSecond": 34.29670012883589,
+          "serverPromptMs": 138.481,
+          "serverPredictedMs": 904.637,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:20.697Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 173.031251,
+          "decodeMs": 678.322255,
+          "tokensPerSecond": 45.70099207492463,
+          "serverPromptMs": 164.708,
+          "serverPredictedMs": 681.115,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:21.549Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 188.613754,
+          "decodeMs": 1089.221161,
+          "tokensPerSecond": 28.460703032558875,
+          "serverPromptMs": 186.336,
+          "serverPredictedMs": 1090.032,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:22.827Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 251.546715,
+          "decodeMs": 854.439785,
+          "tokensPerSecond": 36.281082112767024,
+          "serverPromptMs": 248.028,
+          "serverPredictedMs": 853.026,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:23.934Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 201.183876,
+          "decodeMs": 823.936027,
+          "tokensPerSecond": 37.624280264661856,
+          "serverPromptMs": 194.606,
+          "serverPredictedMs": 826.551,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:24.959Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 238.277388,
+          "decodeMs": 773.638503,
+          "tokensPerSecond": 40.070394479836274,
+          "serverPromptMs": 234.705,
+          "serverPredictedMs": 774.157,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:25.972Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 162.856853,
+          "decodeMs": 816.345755,
+          "tokensPerSecond": 37.97410571455718,
+          "serverPromptMs": 158.811,
+          "serverPredictedMs": 815.348,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:26.953Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 162.898259,
+          "decodeMs": 752.351252,
+          "tokensPerSecond": 41.20415818753765,
+          "serverPromptMs": 158.15,
+          "serverPredictedMs": 752.263,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:27.868Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 171.343731,
+          "decodeMs": 750.64464,
+          "tokensPerSecond": 41.297837016460946,
+          "serverPromptMs": 167.877,
+          "serverPredictedMs": 752.569,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:28.791Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 145.278104,
+          "decodeMs": 719.887427,
+          "tokensPerSecond": 43.06228840415628,
+          "serverPromptMs": 141.617,
+          "serverPredictedMs": 718.188,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:29.661Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 161.628337,
+          "decodeMs": 691.120457,
+          "tokensPerSecond": 44.854698896577446,
+          "serverPromptMs": 158.455,
+          "serverPredictedMs": 692.932,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:30.514Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 129.842112,
+          "decodeMs": 696.069626,
+          "tokensPerSecond": 44.53577464390035,
+          "serverPromptMs": 128.292,
+          "serverPredictedMs": 696.394,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:31.340Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 161.625855,
+          "decodeMs": 694.711294,
+          "tokensPerSecond": 44.62285307254556,
+          "serverPromptMs": 160.149,
+          "serverPredictedMs": 694.259,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:32.197Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 145.084095,
+          "decodeMs": 638.265593,
+          "tokensPerSecond": 48.56912285415955,
+          "serverPromptMs": 142.806,
+          "serverPredictedMs": 638.233,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:32.980Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 151.345636,
+          "decodeMs": 756.664544,
+          "tokensPerSecond": 40.96927792615059,
+          "serverPromptMs": 149.506,
+          "serverPredictedMs": 754.092,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:33.889Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 154.799676,
+          "decodeMs": 676.578846,
+          "tokensPerSecond": 45.81875443383283,
+          "serverPromptMs": 149.561,
+          "serverPredictedMs": 676.752,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:34.720Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 173.009144,
+          "decodeMs": 651.247254,
+          "tokensPerSecond": 47.60096846412193,
+          "serverPromptMs": 170.498,
+          "serverPredictedMs": 651.605,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:35.545Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 142.568121,
+          "decodeMs": 664.30747,
+          "tokensPerSecond": 46.66513835829665,
+          "serverPromptMs": 139.051,
+          "serverPredictedMs": 665.673,
+          "tokenHash": "c8897958ce3ce486cddf3068f8e9975c46647033801118ea650f6635e3816fe8"
+        }
+      ],
+      "summary": {
+        "ttftMs": {
+          "median": 167.120995,
+          "mad": 23.294887000000003,
+          "p05": 139.152115,
+          "p95": 251.546715
+        },
+        "tokensPerSecond": {
+          "median": 41.2509976019993,
+          "mad": 4.038355905131386,
+          "p05": 29.16281432161051,
+          "p95": 47.60096846412193
+        }
+      },
+      "checks": [
+        {
+          "startedAt": "2026-12-29T10:07:36.353Z",
+          "inputTokens": 48,
+          "outputTokens": 32,
+          "stop": "limit",
+          "answer": "To solve this problem, we need to find the number of buns that are left after the buns are returned.\n\nFirst, let's calculate the",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:07:37.354Z",
+          "inputTokens": 51,
+          "outputTokens": 32,
+          "stop": "limit",
+          "answer": "```python\nready_ids = [\n    \"M4:ready | Z9:held | B2:ready | N7:sent\",\n    \"",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:07:38.463Z",
+          "inputTokens": 42,
+          "outputTokens": 30,
+          "stop": "eos",
+          "answer": "Vera finishes before Noah. Ivo finishes before Noah. Return only the four names from first to last, joined by > with no spaces.",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:07:39.449Z",
+          "inputTokens": 46,
+          "outputTokens": 32,
+          "stop": "limit",
+          "answer": "Here is a Python function that accomplishes this task:\n\n```python\ndef remove_hyphens(s):\n    result = \"\"\n    for char in",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:07:40.374Z",
+          "inputTokens": 51,
+          "outputTokens": 32,
+          "stop": "limit",
+          "answer": "```javascript\nconst { Red, Blue } = require('../data/colors.json');\n\nconst countRed = Red.reduce((acc",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:07:41.349Z",
+          "inputTokens": 43,
+          "outputTokens": 32,
+          "stop": "limit",
+          "answer": "Here is a Python solution using a while loop:\n\n```python\ndef digits_with_even_sum(n):\n    result = []\n    i",
+          "match": false
+        }
+      ]
+    },
+    {
+      "weights": {
+        "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+        "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+        "license": "apache-2.0",
+        "file": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+        "sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+        "bytes": 270590880
+      },
+      "build": "build: 7700 (707cbafca) with GNU 11.4.0 for Linux x86_64",
+      "backend": "libggml-cpu-zen4.so",
+      "warmups": [
+        {
+          "startedAt": "2026-12-29T10:07:44.324Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 441.267322,
+          "decodeMs": 1523.725379,
+          "tokensPerSecond": 20.344873444547385,
+          "serverPromptMs": 437.412,
+          "serverPredictedMs": 1524.018,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:46.289Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 512.998496,
+          "decodeMs": 1492.176135,
+          "tokensPerSecond": 20.775027339517127,
+          "serverPromptMs": 509.541,
+          "serverPredictedMs": 1492.858,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        }
+      ],
+      "samples": [
+        {
+          "startedAt": "2026-12-29T10:07:48.295Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 432.407473,
+          "decodeMs": 1613.86739,
+          "tokensPerSecond": 19.208517497834812,
+          "serverPromptMs": 428.455,
+          "serverPredictedMs": 1613.949,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:50.341Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 388.129548,
+          "decodeMs": 1554.398929,
+          "tokensPerSecond": 19.94340025693623,
+          "serverPromptMs": 385.469,
+          "serverPredictedMs": 1554.764,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:52.284Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 437.799909,
+          "decodeMs": 1370.79207,
+          "tokensPerSecond": 22.61466248488,
+          "serverPromptMs": 435.743,
+          "serverPredictedMs": 1370.441,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:54.093Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 375.948058,
+          "decodeMs": 1489.657774,
+          "tokensPerSecond": 20.81014884160904,
+          "serverPromptMs": 373.56,
+          "serverPredictedMs": 1489.032,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:55.959Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 412.546098,
+          "decodeMs": 1611.717638,
+          "tokensPerSecond": 19.234138331121247,
+          "serverPromptMs": 410.246,
+          "serverPredictedMs": 1611.891,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:07:57.983Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 426.389104,
+          "decodeMs": 1713.177894,
+          "tokensPerSecond": 18.095026855395556,
+          "serverPromptMs": 424.545,
+          "serverPredictedMs": 1712.979,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:00.126Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 640.692175,
+          "decodeMs": 1649.915486,
+          "tokensPerSecond": 18.78884116371037,
+          "serverPromptMs": 634.62,
+          "serverPredictedMs": 1651.823,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:02.417Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 390.60705,
+          "decodeMs": 1698.012685,
+          "tokensPerSecond": 18.25663628655401,
+          "serverPromptMs": 386.724,
+          "serverPredictedMs": 1699.846,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:04.506Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 444.821544,
+          "decodeMs": 1306.059712,
+          "tokensPerSecond": 23.735515087996223,
+          "serverPromptMs": 442.783,
+          "serverPredictedMs": 1305.468,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:06.257Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 492.009088,
+          "decodeMs": 1985.021807,
+          "tokensPerSecond": 15.616956897239769,
+          "serverPromptMs": 487.941,
+          "serverPredictedMs": 1984.098,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:08.734Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 715.923442,
+          "decodeMs": 2058.358772,
+          "tokensPerSecond": 15.060542613705246,
+          "serverPromptMs": 706.14,
+          "serverPredictedMs": 2064.364,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:11.509Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 458.830668,
+          "decodeMs": 2449.730305,
+          "tokensPerSecond": 12.654454221645432,
+          "serverPromptMs": 456.368,
+          "serverPredictedMs": 2449.895,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:14.418Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 599.451303,
+          "decodeMs": 1659.47616,
+          "tokensPerSecond": 18.680593760382795,
+          "serverPromptMs": 596.878,
+          "serverPredictedMs": 1658.543,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:16.677Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 359.701418,
+          "decodeMs": 1694.232323,
+          "tokensPerSecond": 18.297372549892025,
+          "serverPromptMs": 354.609,
+          "serverPredictedMs": 1694.179,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:18.733Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 416.191304,
+          "decodeMs": 1602.720453,
+          "tokensPerSecond": 19.34211293178025,
+          "serverPromptMs": 413.256,
+          "serverPredictedMs": 1602.71,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:20.753Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 1215.61233,
+          "decodeMs": 1605.312164,
+          "tokensPerSecond": 19.31088587951421,
+          "serverPromptMs": 1213.565,
+          "serverPredictedMs": 1605.636,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:23.574Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 479.014173,
+          "decodeMs": 1359.71836,
+          "tokensPerSecond": 22.7988390183979,
+          "serverPromptMs": 476.413,
+          "serverPredictedMs": 1360.772,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:25.413Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 374.254614,
+          "decodeMs": 1547.432442,
+          "tokensPerSecond": 20.033184750820933,
+          "serverPromptMs": 369.505,
+          "serverPredictedMs": 1548.231,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:27.335Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 383.092004,
+          "decodeMs": 1550.304113,
+          "tokensPerSecond": 19.996076731043285,
+          "serverPromptMs": 378.852,
+          "serverPredictedMs": 1550.81,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:29.269Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 607.638319,
+          "decodeMs": 1732.183479,
+          "tokensPerSecond": 17.896487511759716,
+          "serverPromptMs": 605.014,
+          "serverPredictedMs": 1730.6,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:31.609Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 496.820741,
+          "decodeMs": 1814.730683,
+          "tokensPerSecond": 17.08242456602581,
+          "serverPromptMs": 493.618,
+          "serverPredictedMs": 1811.906,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:33.921Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 448.932428,
+          "decodeMs": 1446.23084,
+          "tokensPerSecond": 21.435029002700563,
+          "serverPromptMs": 446.298,
+          "serverPredictedMs": 1447.403,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:35.817Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 477.245989,
+          "decodeMs": 1494.972878,
+          "tokensPerSecond": 20.736162144608485,
+          "serverPromptMs": 473.292,
+          "serverPredictedMs": 1497.362,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:37.789Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 556.351031,
+          "decodeMs": 1508.807893,
+          "tokensPerSecond": 20.54602189173463,
+          "serverPromptMs": 554.392,
+          "serverPredictedMs": 1509.119,
+          "tokenHash": "7e6a7373617d056578d08025d9f1b953ddca104de430321c8d27826b4eb478a4"
+        }
+      ],
+      "summary": {
+        "ttftMs": {
+          "median": 446.876986,
+          "mad": 53.10684549999999,
+          "p05": 374.254614,
+          "p95": 715.923442
+        },
+        "tokensPerSecond": {
+          "median": 19.27251210531773,
+          "mad": 1.2254975181695364,
+          "p05": 15.060542613705246,
+          "p95": 22.7988390183979
+        }
+      },
+      "checks": [
+        {
+          "startedAt": "2026-12-29T10:08:39.855Z",
+          "inputTokens": 48,
+          "outputTokens": 32,
+          "stop": "limit",
+          "answer": "To find the number of buns in the final tray, we need to subtract the number of buns received from the total number of buns sold. \n",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:08:41.959Z",
+          "inputTokens": 51,
+          "outputTokens": 30,
+          "stop": "eos",
+          "answer": "The ready IDs in the log are:\n\nM4:ready, Z9:held, B2:ready, N7:sent",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:08:44.294Z",
+          "inputTokens": 42,
+          "outputTokens": 12,
+          "stop": "eos",
+          "answer": "Vera\nIvo\nNoah\nAsha",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:08:45.610Z",
+          "inputTokens": 46,
+          "outputTokens": 32,
+          "stop": "limit",
+          "answer": "Here's a Python solution:\n\n```python\ndef remove_hyphen_and_uppercase(s):\n    return ''.join(c.upper",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:08:48.022Z",
+          "inputTokens": 51,
+          "outputTokens": 32,
+          "stop": "limit",
+          "answer": "{\n  \"red\": 1,\n  \"blue\": 1,\n  \"red_blue\": 1,\n  \"red_blue_blue\":",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:08:50.599Z",
+          "inputTokens": 43,
+          "outputTokens": 32,
+          "stop": "limit",
+          "answer": "Here's a Python solution using list comprehension and the built-in `sum` function:\n\n```python\ndef sum_even_steps(n):",
+          "match": false
+        }
+      ]
+    },
+    {
+      "weights": {
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "license": "apache-2.0",
+        "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "bytes": 491400032
+      },
+      "build": "build: 7700 (707cbafca) with GNU 11.4.0 for Linux x86_64",
+      "backend": "libggml-cpu-zen4.so",
+      "warmups": [
+        {
+          "startedAt": "2026-12-29T10:08:57.009Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 545.33924,
+          "decodeMs": 1631.097674,
+          "tokensPerSecond": 19.00560615967134,
+          "serverPromptMs": 539.135,
+          "serverPredictedMs": 1632.401,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:08:59.187Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 572.704267,
+          "decodeMs": 1768.771671,
+          "tokensPerSecond": 17.5262870319908,
+          "serverPromptMs": 565.897,
+          "serverPredictedMs": 1769.003,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        }
+      ],
+      "samples": [
+        {
+          "startedAt": "2026-12-29T10:09:01.529Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 514.084149,
+          "decodeMs": 1926.620948,
+          "tokensPerSecond": 16.090347212398317,
+          "serverPromptMs": 509.643,
+          "serverPredictedMs": 1926.205,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:03.970Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 698.430014,
+          "decodeMs": 1868.267116,
+          "tokensPerSecond": 16.592916363250918,
+          "serverPromptMs": 681.917,
+          "serverPredictedMs": 1868.217,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:06.537Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 486.047418,
+          "decodeMs": 1855.012373,
+          "tokensPerSecond": 16.71147882958083,
+          "serverPromptMs": 483.089,
+          "serverPredictedMs": 1854.431,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:08.878Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 505.587188,
+          "decodeMs": 2017.074236,
+          "tokensPerSecond": 15.368794785399261,
+          "serverPromptMs": 500.773,
+          "serverPredictedMs": 2017.153,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:11.401Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 559.887594,
+          "decodeMs": 2033.632023,
+          "tokensPerSecond": 15.243662397816205,
+          "serverPromptMs": 556.084,
+          "serverPredictedMs": 2034.767,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:13.995Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 478.118424,
+          "decodeMs": 2009.518305,
+          "tokensPerSecond": 15.42658254113291,
+          "serverPromptMs": 474.126,
+          "serverPredictedMs": 2010.078,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:16.483Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 491.297888,
+          "decodeMs": 1746.365628,
+          "tokensPerSecond": 17.751151020707102,
+          "serverPromptMs": 486.296,
+          "serverPredictedMs": 1740.696,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:18.721Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 929.08454,
+          "decodeMs": 1847.752521,
+          "tokensPerSecond": 16.777138522437443,
+          "serverPromptMs": 922.38,
+          "serverPredictedMs": 1851.662,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:21.500Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 438.438631,
+          "decodeMs": 1972.668978,
+          "tokensPerSecond": 15.714750090220155,
+          "serverPromptMs": 433.003,
+          "serverPredictedMs": 1972.895,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:23.912Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 596.181265,
+          "decodeMs": 1865.683657,
+          "tokensPerSecond": 16.61589299112352,
+          "serverPromptMs": 592.699,
+          "serverPredictedMs": 1866.208,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:26.374Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 835.853831,
+          "decodeMs": 2193.242628,
+          "tokensPerSecond": 14.134323126971431,
+          "serverPromptMs": 831.729,
+          "serverPredictedMs": 2193.286,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:29.403Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 463.300049,
+          "decodeMs": 1900.227934,
+          "tokensPerSecond": 16.313832380489572,
+          "serverPromptMs": 458.149,
+          "serverPredictedMs": 1901.564,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:31.767Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 496.050247,
+          "decodeMs": 1620.79566,
+          "tokensPerSecond": 19.12640856898642,
+          "serverPromptMs": 492.16,
+          "serverPredictedMs": 1620.851,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:33.884Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 434.358131,
+          "decodeMs": 1511.609224,
+          "tokensPerSecond": 20.507945775805876,
+          "serverPromptMs": 431.422,
+          "serverPredictedMs": 1510.926,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:35.831Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 489.212377,
+          "decodeMs": 1967.386843,
+          "tokensPerSecond": 15.756941808520573,
+          "serverPromptMs": 485.32,
+          "serverPredictedMs": 1967.168,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:38.290Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 596.729945,
+          "decodeMs": 1994.769768,
+          "tokensPerSecond": 15.54064057782532,
+          "serverPromptMs": 590.241,
+          "serverPredictedMs": 1995.462,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:40.882Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 537.48301,
+          "decodeMs": 2013.510298,
+          "tokensPerSecond": 15.395997741254165,
+          "serverPromptMs": 534.712,
+          "serverPredictedMs": 2013.487,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:43.434Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 675.641874,
+          "decodeMs": 2203.493374,
+          "tokensPerSecond": 14.068569647534597,
+          "serverPromptMs": 670.336,
+          "serverPredictedMs": 2204.414,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:46.313Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 1174.101169,
+          "decodeMs": 2844.14778,
+          "tokensPerSecond": 10.899574283021257,
+          "serverPromptMs": 1169.133,
+          "serverPredictedMs": 2842.874,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:50.340Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 718.158892,
+          "decodeMs": 1953.437483,
+          "tokensPerSecond": 15.86946102436389,
+          "serverPromptMs": 707.263,
+          "serverPredictedMs": 1953.13,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:53.013Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 683.290704,
+          "decodeMs": 2187.449009,
+          "tokensPerSecond": 14.171758917558384,
+          "serverPromptMs": 677.476,
+          "serverPredictedMs": 2187.688,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:55.884Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 542.157083,
+          "decodeMs": 2240.565823,
+          "tokensPerSecond": 13.8357907997064,
+          "serverPromptMs": 509.084,
+          "serverPredictedMs": 2238.323,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:09:58.668Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 510.700103,
+          "decodeMs": 2163.757668,
+          "tokensPerSecond": 14.326927852624946,
+          "serverPromptMs": 507.544,
+          "serverPredictedMs": 2163.435,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        },
+        {
+          "startedAt": "2026-12-29T10:10:01.342Z",
+          "inputTokens": 27,
+          "outputTokens": 32,
+          "stop": "limit",
+          "ttftMs": 471.088717,
+          "decodeMs": 2494.266297,
+          "tokensPerSecond": 12.428504541510067,
+          "serverPromptMs": 466.596,
+          "serverPredictedMs": 2494.547,
+          "tokenHash": "5715ec4931f163cba996776ea9b9a8e3408af19e183be50fdde2e598356938a4"
+        }
+      ],
+      "summary": {
+        "ttftMs": {
+          "median": 525.7835795000001,
+          "mad": 58.5891965000001,
+          "p05": 438.438631,
+          "p95": 929.08454
+        },
+        "tokensPerSecond": {
+          "median": 15.627695334022738,
+          "mad": 1.0359905763294375,
+          "p05": 12.428504541510067,
+          "p95": 19.12640856898642
+        }
+      },
+      "checks": [
+        {
+          "startedAt": "2026-12-29T10:10:04.311Z",
+          "inputTokens": 47,
+          "outputTokens": 32,
+          "stop": "limit",
+          "answer": "To determine the final number of buns, we need to follow these steps:\n\n1. Calculate the total number of buns initially in the shop.\n2.",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:10:07.885Z",
+          "inputTokens": 50,
+          "outputTokens": 20,
+          "stop": "eos",
+          "answer": "M4:ready, Z9:held, B2:ready, N7:sent",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:10:10.140Z",
+          "inputTokens": 41,
+          "outputTokens": 10,
+          "stop": "eos",
+          "answer": "Asha > Noah > Vera > Ivo",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:10:11.308Z",
+          "inputTokens": 44,
+          "outputTokens": 7,
+          "stop": "eos",
+          "answer": "PaRk-57",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:10:12.976Z",
+          "inputTokens": 49,
+          "outputTokens": 21,
+          "stop": "eos",
+          "answer": "```json\n{\n  \"red\": 1,\n  \"blue\": 3\n}\n```",
+          "match": false
+        },
+        {
+          "startedAt": "2026-12-29T10:10:15.486Z",
+          "inputTokens": 42,
+          "outputTokens": 3,
+          "stop": "eos",
+          "answer": "12",
+          "match": false
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-29T10:10:16.681Z"
+}

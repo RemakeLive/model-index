@@ -1,0 +1,303 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,100}$"
+    },
+    "kind": {
+      "enum": [
+        "provider",
+        "catalog",
+        "seed",
+        "probe"
+      ]
+    },
+    "retrievedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "fields": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "modelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "modelRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "maxOutput": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "inputUsd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "outputUsd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "tools": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "reasoning": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "structuredOutput": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "freeTier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "input": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "rpm": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "rpd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "tpm": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "tpd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "tokensPerSecond": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "ttftMs": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        },
+        "quality": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+        }
+      },
+      "required": [
+        "provider",
+        "modelId"
+      ],
+      "additionalProperties": false
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,100}$"
+          },
+          "modelId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+          },
+          "modelRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+          },
+          "status": {
+            "enum": [
+              "alpha",
+              "beta",
+              "deprecated"
+            ]
+          },
+          "context": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "maxOutput": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "inputUsd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "outputUsd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "tools": {
+            "type": "boolean"
+          },
+          "reasoning": {
+            "type": "boolean"
+          },
+          "structuredOutput": {
+            "type": "boolean"
+          },
+          "freeTier": {
+            "type": "boolean"
+          },
+          "input": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "output": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^\\S(?:[^\\u0000-\\u001F]*\\S)?$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rpm": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "rpd": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "tpm": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "tpd": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "tokensPerSecond": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ttftMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "quality": false
+        },
+        "required": [
+          "provider",
+          "modelId"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "retrievedAt",
+    "url",
+    "fields",
+    "rows"
+  ],
+  "additionalProperties": false
+}

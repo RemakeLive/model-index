@@ -1,0 +1,24 @@
+{
+  "id": "llm-bench",
+  "kind": "probe",
+  "url": "https://github.com/Jwrede/llm-bench-data/tree/a8f21b9b7ed4596e270c86aec83f87406e79ef85/data/2026-12",
+  "retrievedAt": "2026-12-29T16:12:05.000Z",
+  "fields": {
+    "modelId": "model, exact OpenRouter slug",
+    "provider": "llm-bench-data README, probes use OpenRouter. The provider column denotes protocol.",
+    "tokensPerSecond": "Median tokens_per_sec across accepted short probes. See measurements.json.",
+    "ttftMs": "Median ttft_ms across accepted short probes. See measurements.json."
+  },
+  "rows": [
+    {"modelId":"anthropic/claude-haiku-5.5","provider":"openrouter","tokensPerSecond":180.84,"ttftMs":731},
+    {"modelId":"anthropic/claude-opus-5.5","provider":"openrouter","tokensPerSecond":68.02,"ttftMs":1321},
+    {"modelId":"anthropic/claude-sonnet-5.5","provider":"openrouter","tokensPerSecond":121.11,"ttftMs":499},
+    {"modelId":"deepseek/deepseek-v4.1-flash","provider":"openrouter","tokensPerSecond":72.34,"ttftMs":381.5},
+    {"modelId":"deepseek/deepseek-v4.1-flash-1017","provider":"openrouter","tokensPerSecond":169.06,"ttftMs":339},
+    {"modelId":"google/gemini-3.8-flash","provider":"openrouter","tokensPerSecond":68.72,"ttftMs":1294.5},
+    {"modelId":"google/gemini-4-neon","provider":"openrouter","tokensPerSecond":137.84,"ttftMs":1689},
+    {"modelId":"openai/gpt-6-luna","provider":"openrouter","tokensPerSecond":125.54,"ttftMs":767},
+    {"modelId":"openai/gpt-6.1-sol","provider":"openrouter","tokensPerSecond":161.22,"ttftMs":1405},
+    {"modelId":"openai/gpt-6.2-sol","provider":"openrouter","tokensPerSecond":125.12,"ttftMs":885}
+  ]
+}

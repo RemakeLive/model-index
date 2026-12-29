@@ -1,0 +1,21 @@
+Model Index
+Copyright 2026 Model Index contributors
+
+Original code and documentation are licensed under the Apache License, Version 2.0.
+Original observations and annotations are offered under CC BY 4.0 where we
+hold rights. Credit Model Index contributors, cite the snapshot and mark
+changes. Third-party works, names, and generated answers retain their own
+status. License details at https://creativecommons.org/licenses/by/4.0/.
+
+The WindRust adapter in vite.config.ts includes modifications to FreeLLMAPI code
+by Tashfeen Ahmed, under the MIT license. See LICENSE.freellmapi.
+
+The catalog includes models.dev data (MIT) and FreeLLMAPI identifiers (MIT).
+The performance series is derived from Jonathan Wrede's llm-bench-data (CC0 1.0).
+Quality results include LiveBench (https://livebench.ai/, CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/) and OpenEvals (MIT).
+We selected, relabeled and normalized published results, added release and
+catalog links and omitted missing or malformed cells. No endorsement is implied.
+The IFEval pilot contains a subset of prompts by Zhou et al., Google Research
+(Apache-2.0), with added responses, run metadata and scores.
+See THIRD_PARTY.md for sources, changes and license boundaries.

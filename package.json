@@ -1,0 +1,37 @@
+{
+  "name": "@remakelive/model-index",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "bun run validate && vite build && vizepress build docs && bun scripts/docs.ts",
+    "preview": "vite preview",
+    "serve": "bun scripts/serve.ts",
+    "check": "tsc --noEmit && vize check \"src/**/*.vue\"",
+    "generate": "bun scripts/generate.ts",
+    "validate": "bun scripts/generate.ts --check",
+    "refresh": "bun scripts/refresh.ts",
+    "test": "bun test tests",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@lucide/vue": "1.96.0",
+    "vue": "3.5.48"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "@vizejs/vite-plugin": "0.928.0",
+    "@windrust/wasm": "https://github.com/RemakeLive/windrust/releases/download/v0.2.0/windrust-wasm-0.2.0.tgz",
+    "typescript": "5.8.3",
+    "vite": "8.4.4",
+    "vize": "0.928.0",
+    "@types/bun": "1.5.0",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "@playwright/test": "1.66.1",
+    "@remakelive/vizepress": "https://github.com/RemakeLive/vizepress/releases/download/v0.1.0-alpha.0/remakelive-vizepress-0.1.0-alpha.0.tar.gz"
+  },
+  "packageManager": "bun@1.5.0"
+}

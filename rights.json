@@ -1,0 +1,165 @@
+{
+  "reviewed": "2026-12-29",
+  "code": "Apache-2.0",
+  "originalData": "CC-BY-4.0",
+  "originalDataUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Model Index contributors",
+  "scope": "Original observations, annotations and database rights where held. Credit the contributors, cite the snapshot and mark changes. See each third-party entry for its own terms. No grant for generated responses, service access, names, marks or model weights.",
+  "sources": [
+    {
+      "id": "seed",
+      "name": "FreeLLMAPI",
+      "file": "data/seed.json",
+      "sha256": "fdf0dd0c3d1b177934d4337972705b1be2bebb9aff1435f63eac11864cf96846",
+      "license": "MIT",
+      "terms": "https://github.com/nglmercer/freellmapiV2/blob/659f2d41c7fcebd018585422bbfd59322e325e5c/LICENSE",
+      "scope": "Historical provider and model IDs only. MIT also covers the adapted build plugin.",
+      "url": "https://raw.githubusercontent.com/nglmercer/freellmapiV2/659f2d41c7fcebd018585422bbfd59322e325e5c/public-index/data/model-index.json",
+      "date": "2026-12-29",
+      "noticeFile": "LICENSE.freellmapi"
+    },
+    {
+      "id": "models-dev",
+      "name": "models.dev",
+      "file": "data/models-dev.json",
+      "sha256": "b76b34f1c4364745d6c6f2d7d0de80f1cb2594acf7f2aab915d578ea2e680ab4",
+      "license": "MIT",
+      "terms": "https://github.com/anomalyco/models.dev/blob/ec593eac14bb46d0c364e95b0178398b7ec53fa8/LICENSE",
+      "scope": "Normalized fields from the open model database. Retain copyright and permission notice. No upstream service access or model weights.",
+      "url": "https://models.dev/api.json",
+      "date": "2026-12-29",
+      "noticeFile": "LICENSE.models.dev"
+    },
+    {
+      "id": "llm-bench",
+      "name": "Jonathan Wrede · llm-bench-data",
+      "file": "data/llm-bench.json",
+      "sha256": "efc60bb737da08a777f424bd0763852733301fa6c62756161b2c79006a7e73c3",
+      "license": "CC0-1.0",
+      "terms": "https://github.com/Jwrede/llm-bench-data/blob/a8f21b9b7ed4596e270c86aec83f87406e79ef85/README.md#license",
+      "scope": "Short OpenRouter measurements only. Removed error strings and calculated filtered route medians.",
+      "url": "https://github.com/Jwrede/llm-bench-data/tree/a8f21b9b7ed4596e270c86aec83f87406e79ef85/data/2026-12",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "quality",
+      "name": "LiveBench",
+      "file": "benchmarks/quality.json",
+      "sha256": "e56c6836dec5c348c98767dc4b8f05c349dbd2d4639d3005fd2871da1deab135",
+      "license": "CC-BY-4.0",
+      "terms": "https://github.com/LiveBench/LiveBench/issues/558#issuecomment-7287055599",
+      "scope": "Published scores only. Credit LiveBench and link to https://livebench.ai/ and https://creativecommons.org/licenses/by/4.0/. Labeled releases, normalized columns, omitted missing and malformed cells and added reviewed references.",
+      "url": "https://livebench.ai/",
+      "date": "2026-12-29",
+      "noticeFile": "NOTICE"
+    },
+    {
+      "id": "leaderboard",
+      "name": "OpenEvals",
+      "file": "benchmarks/leaderboard.json",
+      "sha256": "a93bee69a60089f6ad476649356ea70159991024de5ac45c6dc33c556527d8ad",
+      "license": "MIT",
+      "terms": "https://huggingface.co/datasets/OpenEvals/leaderboard-data/blob/d22dd54c048ab6753b37fcb594deca3013de4886/README.md",
+      "scope": "Selected published percentages from the MIT-tagged dataset. No benchmark questions, weights or third-party comparison tables. No separate publisher copyright line supplied.",
+      "url": "https://huggingface.co/datasets/OpenEvals/leaderboard-data/blob/d22dd54c048ab6753b37fcb594deca3013de4886/leaderboard.json",
+      "date": "2026-12-29",
+      "noticeFile": "LICENSE.openevals"
+    },
+    {
+      "id": "cpu",
+      "name": "Model Index CPU pilot",
+      "file": "public/api/v1/cpu.json",
+      "sha256": "0e3956f9373eb475811af168c6e31fb248aa3aee189d7f4b380daed7168ffa52",
+      "license": "CC-BY-4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "Original numerical observations and report structure where rights exist. Model replies are experimental records without an ownership claim.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b7700",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "ifeval",
+      "name": "Google Research · IFEval pilot",
+      "file": "public/api/v1/ifeval.json",
+      "sha256": "409044416c11d83453ab761c8ccb7cffc404aa595cb2acaf8885e3bfe18016be",
+      "license": "Apache-2.0 AND CC-BY-4.0",
+      "terms": "https://github.com/google-research/google-research/blob/e6890f85757dd84e27ca6df2dd30651dafad28e0/LICENSE",
+      "scope": "Apache-2.0 for 24 unchanged prompts. CC BY 4.0 for original measurement records where rights exist. Model responses are unverified experimental records.",
+      "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/data/input_data.jsonl",
+      "date": "2026-12-29",
+      "noticeFile": "LICENSE.ifeval"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "groq",
+      "name": "Groq documentation",
+      "url": "https://console.groq.com/docs/rate-limits",
+      "terms": "https://groq.com/terms-of-use",
+      "reason": "Website terms restrict extraction and republication. Both the free-plan table and the advertised speed table are excluded."
+    },
+    {
+      "id": "deepinfra",
+      "name": "DeepInfra",
+      "url": "https://api.deepinfra.com/v1/openai/models",
+      "terms": "https://deepinfra.com/terms",
+      "reason": "Provider IP clause restricts copying and distribution. No applicable catalog grant identified."
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "url": "https://api.cerebras.ai/public/v1/models",
+      "terms": "https://www.cerebras.ai/terms-of-service",
+      "reason": "Site-use restrictions and separate service terms. No affirmative redistribution grant for the API listing."
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face Router",
+      "url": "https://router.huggingface.co/v1/models",
+      "terms": "https://huggingface.co/terms-of-service",
+      "reason": "Hub repositories have their own licenses. The Router service and its probe feed have no equivalent grant identified."
+    },
+    {
+      "id": "groq-advertised",
+      "name": "Groq speed estimates",
+      "url": "https://console.groq.com/docs/models",
+      "terms": "https://groq.com/terms-of-use",
+      "reason": "A public estimate is not an open license to reproduce the table."
+    },
+    {
+      "id": "deepseek4",
+      "name": "DeepSeek-V4-Pro",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/README.md",
+      "terms": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/README.md",
+      "reason": "The MIT repository label does not establish the rights to all third-party comparisons in this table. Link only."
+    },
+    {
+      "id": "glm47",
+      "name": "GLM-4.7",
+      "url": "https://huggingface.co/zai-org/GLM-4.7/blob/602d01efcdd332c5238ca4bcede555defbe83eb7/README.md",
+      "terms": "https://huggingface.co/zai-org/GLM-4.7/blob/602d01efcdd332c5238ca4bcede555defbe83eb7/README.md",
+      "reason": "The MIT repository label does not establish the rights to all third-party comparisons in this table. Link only."
+    },
+    {
+      "id": "qwen35",
+      "name": "Qwen3.5-27B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/blob/81a287ca484a5e71148f5beb7f367bb5286d70f9/README.md",
+      "terms": "https://huggingface.co/Qwen/Qwen3.5-27B/blob/81a287ca484a5e71148f5beb7f367bb5286d70f9/README.md",
+      "reason": "The Apache-2.0 repository label does not establish the rights to all third-party comparisons in this table. Link only."
+    },
+    {
+      "id": "qwen35-large",
+      "name": "Qwen3.5-397B-A17B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/8472618112abcbd45acbcdc58436aff4233c23f7/README.md",
+      "terms": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/8472618112abcbd45acbcdc58436aff4233c23f7/README.md",
+      "reason": "The Apache-2.0 repository label does not establish the rights to all third-party comparisons in this table. Link only."
+    },
+    {
+      "id": "qwen36",
+      "name": "Qwen3.6-27B",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-27B/blob/1cda14dd71a3f47115850eb790f416f165da1cb5/README.md",
+      "terms": "https://huggingface.co/Qwen/Qwen3.6-27B/blob/1cda14dd71a3f47115850eb790f416f165da1cb5/README.md",
+      "reason": "The Apache-2.0 repository label does not establish the rights to all third-party comparisons in this table. Link only."
+    }
+  ],
+  "notices": "../../NOTICES.txt"
+}

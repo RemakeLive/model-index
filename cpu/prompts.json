@@ -1,0 +1,32 @@
+[
+  {
+    "topic": "Arithmetic",
+    "text": "A shop has 9 trays with 16 buns each. It sells 37 buns and then receives 8 more. Return only the final number of buns as digits.",
+    "answer": "115"
+  },
+  {
+    "topic": "Extraction",
+    "text": "Read the log \"M4:ready | Z9:held | B2:ready | N7:sent\". Return only the ready IDs in log order, separated by a single comma with no spaces.",
+    "answer": "M4,B2"
+  },
+  {
+    "topic": "Ordering",
+    "text": "Vera finishes after Noah but before Asha. Ivo finishes before Noah. Return only the four names from first to last, joined by > with no spaces.",
+    "answer": "Ivo>Noah>Vera>Asha"
+  },
+  {
+    "topic": "Text editing",
+    "text": "Take the string paRk-57. Remove the hyphen, move both digits to the front in their original order, and uppercase all letters. Return only the result.",
+    "answer": "57PARK"
+  },
+  {
+    "topic": "Structured output",
+    "text": "Return one compact JSON object with keys \"red\" then \"blue\". Values must be numeric counts of each color in blue, red, blue, blue, red. No whitespace, code fences or commentary.",
+    "answer": "{\"red\":2,\"blue\":3}"
+  },
+  {
+    "topic": "Rule following",
+    "text": "Start at 12. For each of exactly three steps, halve the current number if even, otherwise add 5. Return only the final value as digits.",
+    "answer": "8"
+  }
+]

@@ -1,0 +1,177 @@
+{
+  "reviewed": "2026-12-29",
+  "code": "Apache-2.0",
+  "originalData": "CC-BY-4.0",
+  "originalDataUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Model Index contributors",
+  "scope": "Original observations, annotations and database rights where held. Credit the contributors, cite the snapshot and mark changes. See each third-party entry for its own terms. No grant for generated responses, service access, names, marks or model weights.",
+  "sources": [
+    {
+      "id": "seed",
+      "name": "FreeLLMAPI",
+      "file": "data/seed.json",
+      "sha256": "fdf0dd0c3d1b177934d4337972705b1be2bebb9aff1435f63eac11864cf96846",
+      "license": "MIT",
+      "terms": "https://github.com/nglmercer/freellmapiV2/blob/659f2d41c7fcebd018585422bbfd59322e325e5c/LICENSE",
+      "scope": "Historical provider and model IDs only. MIT also covers the adapted build plugin.",
+      "url": "https://raw.githubusercontent.com/nglmercer/freellmapiV2/659f2d41c7fcebd018585422bbfd59322e325e5c/public-index/data/model-index.json",
+      "date": "2026-12-29",
+      "noticeFile": "LICENSE.freellmapi",
+      "credit": "FreeLLMAPI",
+      "notice": "MIT License\n\nCopyright (c) 2026 Tashfeen Ahmed\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    {
+      "id": "models-dev",
+      "name": "models.dev",
+      "file": "data/models-dev.json",
+      "sha256": "b76b34f1c4364745d6c6f2d7d0de80f1cb2594acf7f2aab915d578ea2e680ab4",
+      "license": "MIT",
+      "terms": "https://github.com/anomalyco/models.dev/blob/ec593eac14bb46d0c364e95b0178398b7ec53fa8/LICENSE",
+      "scope": "Normalized fields from the open model database. Retain copyright and permission notice. No upstream service access or model weights.",
+      "url": "https://models.dev/api.json",
+      "date": "2026-12-29",
+      "noticeFile": "LICENSE.models.dev",
+      "credit": "models.dev",
+      "notice": "MIT License\n\nCopyright (c) 2025 models.dev\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    {
+      "id": "llm-bench",
+      "name": "Jonathan Wrede · llm-bench-data",
+      "file": "data/llm-bench.json",
+      "sha256": "efc60bb737da08a777f424bd0763852733301fa6c62756161b2c79006a7e73c3",
+      "license": "CC0-1.0",
+      "terms": "https://github.com/Jwrede/llm-bench-data/blob/a8f21b9b7ed4596e270c86aec83f87406e79ef85/README.md#license",
+      "scope": "Short OpenRouter measurements only. Removed error strings and calculated filtered route medians.",
+      "url": "https://github.com/Jwrede/llm-bench-data/tree/a8f21b9b7ed4596e270c86aec83f87406e79ef85/data/2026-12",
+      "date": "2026-12-29",
+      "credit": "Jonathan Wrede · llm-bench-data"
+    },
+    {
+      "id": "quality",
+      "name": "LiveBench",
+      "file": "benchmarks/quality.json",
+      "sha256": "e56c6836dec5c348c98767dc4b8f05c349dbd2d4639d3005fd2871da1deab135",
+      "license": "CC-BY-4.0",
+      "terms": "https://github.com/LiveBench/LiveBench/issues/558#issuecomment-7287055599",
+      "scope": "Published scores only. Credit LiveBench and link to https://livebench.ai/ and https://creativecommons.org/licenses/by/4.0/. Labeled releases, normalized columns, omitted missing and malformed cells and added reviewed references.",
+      "url": "https://livebench.ai/",
+      "date": "2026-12-29",
+      "noticeFile": "NOTICE",
+      "credit": "LiveBench",
+      "notice": "Model Index\nCopyright 2026 Model Index contributors\n\nOriginal code and documentation are licensed under the Apache License, Version 2.0.\nOriginal observations and annotations are offered under CC BY 4.0 where we\nhold rights. Credit Model Index contributors, cite the snapshot and mark\nchanges. Third-party works, names, and generated answers retain their own\nstatus. License details at https://creativecommons.org/licenses/by/4.0/.\n\nThe WindRust adapter in vite.config.ts includes modifications to FreeLLMAPI code\nby Tashfeen Ahmed, under the MIT license. See LICENSE.freellmapi.\n\nThe catalog includes models.dev data (MIT) and FreeLLMAPI identifiers (MIT).\nThe performance series is derived from Jonathan Wrede's llm-bench-data (CC0 1.0).\nQuality results include LiveBench (https://livebench.ai/, CC BY 4.0,\nhttps://creativecommons.org/licenses/by/4.0/) and OpenEvals (MIT).\nWe selected, relabeled and normalized published results, added release and\ncatalog links and omitted missing or malformed cells. No endorsement is implied.\nThe IFEval pilot contains a subset of prompts by Zhou et al., Google Research\n(Apache-2.0), with added responses, run metadata and scores.\nSee THIRD_PARTY.md for sources, changes and license boundaries.\n"
+    },
+    {
+      "id": "leaderboard",
+      "name": "OpenEvals",
+      "file": "benchmarks/leaderboard.json",
+      "sha256": "a93bee69a60089f6ad476649356ea70159991024de5ac45c6dc33c556527d8ad",
+      "license": "MIT",
+      "terms": "https://huggingface.co/datasets/OpenEvals/leaderboard-data/blob/d22dd54c048ab6753b37fcb594deca3013de4886/README.md",
+      "scope": "Selected published percentages from the MIT-tagged dataset. No benchmark questions, weights or third-party comparison tables. No separate publisher copyright line supplied.",
+      "url": "https://huggingface.co/datasets/OpenEvals/leaderboard-data/blob/d22dd54c048ab6753b37fcb594deca3013de4886/leaderboard.json",
+      "date": "2026-12-29",
+      "noticeFile": "LICENSE.openevals",
+      "credit": "OpenEvals",
+      "notice": "MIT License\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    {
+      "id": "cpu",
+      "name": "Model Index CPU pilot",
+      "file": "public/api/v1/cpu.json",
+      "sha256": "0e3956f9373eb475811af168c6e31fb248aa3aee189d7f4b380daed7168ffa52",
+      "license": "CC-BY-4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "Original numerical observations and report structure where rights exist. Model replies are experimental records without an ownership claim.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b7700",
+      "date": "2026-12-29",
+      "credit": "Model Index CPU pilot"
+    },
+    {
+      "id": "ifeval",
+      "name": "Google Research · IFEval pilot",
+      "file": "public/api/v1/ifeval.json",
+      "sha256": "409044416c11d83453ab761c8ccb7cffc404aa595cb2acaf8885e3bfe18016be",
+      "license": "Apache-2.0 AND CC-BY-4.0",
+      "terms": "https://github.com/google-research/google-research/blob/e6890f85757dd84e27ca6df2dd30651dafad28e0/LICENSE",
+      "scope": "Apache-2.0 for 24 unchanged prompts. CC BY 4.0 for original measurement records where rights exist. Model responses are unverified experimental records.",
+      "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/data/input_data.jsonl",
+      "date": "2026-12-29",
+      "noticeFile": "LICENSE.ifeval",
+      "credit": "Google Research · IFEval pilot",
+      "notice": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "groq",
+      "name": "Groq documentation",
+      "url": "https://console.groq.com/docs/rate-limits",
+      "terms": "https://groq.com/terms-of-use",
+      "reason": "Website terms restrict extraction and republication. Both the free-plan table and the advertised speed table are excluded."
+    },
+    {
+      "id": "deepinfra",
+      "name": "DeepInfra",
+      "url": "https://api.deepinfra.com/v1/openai/models",
+      "terms": "https://deepinfra.com/terms",
+      "reason": "Provider IP clause restricts copying and distribution. No applicable catalog grant identified."
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "url": "https://api.cerebras.ai/public/v1/models",
+      "terms": "https://www.cerebras.ai/terms-of-service",
+      "reason": "Site-use restrictions and separate service terms. No affirmative redistribution grant for the API listing."
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face Router",
+      "url": "https://router.huggingface.co/v1/models",
+      "terms": "https://huggingface.co/terms-of-service",
+      "reason": "Hub repositories have their own licenses. The Router service and its probe feed have no equivalent grant identified."
+    },
+    {
+      "id": "groq-advertised",
+      "name": "Groq speed estimates",
+      "url": "https://console.groq.com/docs/models",
+      "terms": "https://groq.com/terms-of-use",
+      "reason": "A public estimate is not an open license to reproduce the table."
+    },
+    {
+      "id": "deepseek4",
+      "name": "DeepSeek-V4-Pro",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/README.md",
+      "terms": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/README.md",
+      "reason": "The MIT repository label does not establish the rights to all third-party comparisons in this table. Link only."
+    },
+    {
+      "id": "glm47",
+      "name": "GLM-4.7",
+      "url": "https://huggingface.co/zai-org/GLM-4.7/blob/602d01efcdd332c5238ca4bcede555defbe83eb7/README.md",
+      "terms": "https://huggingface.co/zai-org/GLM-4.7/blob/602d01efcdd332c5238ca4bcede555defbe83eb7/README.md",
+      "reason": "The MIT repository label does not establish the rights to all third-party comparisons in this table. Link only."
+    },
+    {
+      "id": "qwen35",
+      "name": "Qwen3.5-27B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/blob/81a287ca484a5e71148f5beb7f367bb5286d70f9/README.md",
+      "terms": "https://huggingface.co/Qwen/Qwen3.5-27B/blob/81a287ca484a5e71148f5beb7f367bb5286d70f9/README.md",
+      "reason": "The Apache-2.0 repository label does not establish the rights to all third-party comparisons in this table. Link only."
+    },
+    {
+      "id": "qwen35-large",
+      "name": "Qwen3.5-397B-A17B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/8472618112abcbd45acbcdc58436aff4233c23f7/README.md",
+      "terms": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/8472618112abcbd45acbcdc58436aff4233c23f7/README.md",
+      "reason": "The Apache-2.0 repository label does not establish the rights to all third-party comparisons in this table. Link only."
+    },
+    {
+      "id": "qwen36",
+      "name": "Qwen3.6-27B",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-27B/blob/1cda14dd71a3f47115850eb790f416f165da1cb5/README.md",
+      "terms": "https://huggingface.co/Qwen/Qwen3.6-27B/blob/1cda14dd71a3f47115850eb790f416f165da1cb5/README.md",
+      "reason": "The Apache-2.0 repository label does not establish the rights to all third-party comparisons in this table. Link only."
+    }
+  ],
+  "notices": "../../NOTICES.txt"
+}

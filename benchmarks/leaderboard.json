@@ -1,0 +1,672 @@
+{
+  "id": "leaderboard",
+  "name": "OpenEvals · Hub benchmarks (March 2026)",
+  "publisher": "OpenEvals",
+  "url": "https://huggingface.co/datasets/OpenEvals/leaderboard-data/blob/d22dd54c048ab6753b37fcb594deca3013de4886/leaderboard.json",
+  "license": "MIT per OpenEvals dataset card. Factual scores only. Underlying benchmarks and models have separate terms.",
+  "licenseUrl": "https://huggingface.co/datasets/OpenEvals/leaderboard-data/blob/d22dd54c048ab6753b37fcb594deca3013de4886/README.md",
+  "retrievedAt": "2026-12-29T04:27:45.542Z",
+  "protocol": "OpenEvals 1.0.0, observations dated 2026-03-16. All published open model IDs with percentage results. Each value is the original models[].benchmarks[key].score, with camelCase keys rendered in kebab-case. Missing tests, non-percent metrics and the cross-task aggregate are omitted. The publisher labels these API results official. They may include self-reports, with differing prompts, tools and evaluation settings. Sample counts, checkpoint revisions and numerical precision are unspecified unless indicated in the model ID. These historical model results do not measure current deployments.",
+  "metrics": [
+    {
+      "id": "gsm8k",
+      "name": "GSM8K",
+      "description": "Grade-school math. Accuracy (%) as reported by OpenEvals."
+    },
+    {
+      "id": "mmlu-pro",
+      "name": "MMLU-Pro",
+      "description": "Multidisciplinary reasoning. Accuracy (%) as reported by OpenEvals."
+    },
+    {
+      "id": "gpqa",
+      "name": "GPQA Diamond",
+      "description": "Graduate science questions. Accuracy (%) as reported by OpenEvals."
+    },
+    {
+      "id": "hle",
+      "name": "Humanity's Last Exam",
+      "description": "Expert questions across disciplines. Accuracy (%) as reported by OpenEvals."
+    },
+    {
+      "id": "olm-ocr",
+      "name": "olmOCR-bench",
+      "description": "Document text extraction. Accuracy (%) as reported by OpenEvals."
+    },
+    {
+      "id": "swe-verified",
+      "name": "SWE-bench Verified",
+      "description": "Software issues. Resolved (%) as reported by OpenEvals."
+    },
+    {
+      "id": "swe-pro",
+      "name": "SWE-bench Pro",
+      "description": "Software issues. Resolved (%) as reported by OpenEvals."
+    },
+    {
+      "id": "aime2026",
+      "name": "AIME 2026",
+      "description": "Competition math. Accuracy (%) as reported by OpenEvals."
+    },
+    {
+      "id": "terminal-bench",
+      "name": "Terminal-Bench 2.0",
+      "description": "Terminal tasks. Success Rate (%) as reported by OpenEvals."
+    },
+    {
+      "id": "evasion-bench",
+      "name": "EvasionBench",
+      "description": "Evasive answer detection. Accuracy (%) as reported by OpenEvals."
+    },
+    {
+      "id": "hmmt2026",
+      "name": "HMMT February 2026",
+      "description": "Competition math. Accuracy (%) as reported by OpenEvals."
+    }
+  ],
+  "rows": [
+    {
+      "subject": "FireRedTeam/FireRed-OCR",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 70.2
+      }
+    },
+    {
+      "subject": "GAIR/OpenSWE-32B",
+      "refs": [],
+      "scores": {
+        "swe-verified": 62.4
+      }
+    },
+    {
+      "subject": "GAIR/OpenSWE-72B",
+      "refs": [],
+      "scores": {
+        "swe-verified": 66
+      }
+    },
+    {
+      "subject": "HelpingAI/Dhanishtha-2.0-0126",
+      "refs": [],
+      "scores": {
+        "hle": 9.92
+      }
+    },
+    {
+      "subject": "LGAI-EXAONE/K-EXAONE-236B-A23B",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 83.8,
+        "gpqa": 79.1,
+        "hle": 13.6
+      }
+    },
+    {
+      "subject": "LiquidAI/LFM2.5-1.2B-Instruct",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 44.35,
+        "gpqa": 38.89
+      }
+    },
+    {
+      "subject": "MiniMaxAI/MiniMax-M2",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 82,
+        "hle": 12.5,
+        "terminal-bench": 30
+      }
+    },
+    {
+      "subject": "MiniMaxAI/MiniMax-M2.1",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 88,
+        "hle": 22.2,
+        "terminal-bench": 29.2,
+        "swe-pro": 36.81,
+        "evasion-bench": 71.31
+      }
+    },
+    {
+      "subject": "MiniMaxAI/MiniMax-M2.5",
+      "refs": [],
+      "scores": {
+        "gpqa": 85.2,
+        "hle": 19.4,
+        "swe-verified": 75.8
+      }
+    },
+    {
+      "subject": "Nanbeige/Nanbeige4.1-3B",
+      "refs": [],
+      "scores": {
+        "gpqa": 83.8,
+        "hle": 12.6
+      }
+    },
+    {
+      "subject": "PaddlePaddle/PaddleOCR-VL",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 80
+      }
+    },
+    {
+      "subject": "Qwen/Qwen2-72B",
+      "refs": [],
+      "scores": {
+        "gsm8k": 89.5
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3-235B-A22B",
+      "refs": [],
+      "scores": {
+        "swe-pro": 21.41
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 84.4
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3-4B-Instruct-2507",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 69.6,
+        "gpqa": 62
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3-4B-Thinking-2507",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 74,
+        "gpqa": 65.8
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+      "refs": [],
+      "scores": {
+        "terminal-bench": 23.9,
+        "swe-pro": 38.7,
+        "evasion-bench": 78.16
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3-Coder-Next",
+      "refs": [],
+      "scores": {
+        "swe-verified": 70.6,
+        "terminal-bench": 36.2,
+        "swe-pro": 44.3
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 80.6
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3.5-0.8B",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 29.7,
+        "gpqa": 11.9
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3.5-122B-A10B",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 86.7,
+        "gpqa": 86.6,
+        "hle": 25.3,
+        "swe-verified": 72,
+        "terminal-bench": 49.4
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3.5-27B",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 86.1,
+        "gpqa": 85.5,
+        "hle": 24.3,
+        "swe-verified": 72.4,
+        "terminal-bench": 41.6
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3.5-2B",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 55.3
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3.5-35B-A3B",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 85.3,
+        "gpqa": 84.2,
+        "hle": 22.4,
+        "swe-verified": 69.2,
+        "terminal-bench": 40.5
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3.5-397B-A17B",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 87.8,
+        "gpqa": 88.4,
+        "hle": 28.7,
+        "swe-verified": 76.4,
+        "aime2026": 93.33,
+        "hmmt2026": 87.88,
+        "terminal-bench": 52.5
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3.5-4B",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 79.1,
+        "gpqa": 76.2
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3.5-9B",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 82.5,
+        "gpqa": 81.7
+      }
+    },
+    {
+      "subject": "XiaomiMiMo/MiMo-V2-Flash",
+      "refs": [],
+      "scores": {
+        "hle": 22.1
+      }
+    },
+    {
+      "subject": "allenai/olmOCR-2-7B-1025-FP8",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 82.4
+      }
+    },
+    {
+      "subject": "arcee-ai/Trinity-Large-Preview",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 75.2
+      }
+    },
+    {
+      "subject": "datalab-to/chandra",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 83.1
+      }
+    },
+    {
+      "subject": "deepseek-ai/DeepSeek-OCR",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 75.7
+      }
+    },
+    {
+      "subject": "deepseek-ai/DeepSeek-OCR-2",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 76.3
+      }
+    },
+    {
+      "subject": "deepseek-ai/DeepSeek-R1",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 84,
+        "gpqa": 71.5
+      }
+    },
+    {
+      "subject": "deepseek-ai/DeepSeek-R1-0528",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 85
+      }
+    },
+    {
+      "subject": "deepseek-ai/DeepSeek-V3",
+      "refs": [],
+      "scores": {
+        "gsm8k": 89.3,
+        "mmlu-pro": 64.4
+      }
+    },
+    {
+      "subject": "deepseek-ai/DeepSeek-V3-0324",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 81.2
+      }
+    },
+    {
+      "subject": "deepseek-ai/DeepSeek-V3.2",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 85,
+        "gpqa": 82.4,
+        "hle": 40.8,
+        "swe-verified": 70,
+        "aime2026": 94.17,
+        "hmmt2026": 84.09,
+        "terminal-bench": 39.6,
+        "swe-pro": 15.56,
+        "evasion-bench": 66.88
+      }
+    },
+    {
+      "subject": "google/gemma-3-27b-it",
+      "refs": [],
+      "scores": {
+        "swe-pro": 11.38
+      }
+    },
+    {
+      "subject": "infly/Infinity-Parser-7B",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 82.5
+      }
+    },
+    {
+      "subject": "jdopensource/JoyAI-LLM-Flash",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 81.02,
+        "gpqa": 74.43
+      }
+    },
+    {
+      "subject": "lightonai/LightOnOCR-1B-1025",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 76.1
+      }
+    },
+    {
+      "subject": "lightonai/LightOnOCR-2-1B",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 83.2
+      }
+    },
+    {
+      "subject": "meituan-longcat/LongCat-Flash-Lite",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 78.29
+      }
+    },
+    {
+      "subject": "meituan-longcat/LongCat-Flash-Thinking-2601",
+      "refs": [],
+      "scores": {
+        "gpqa": 80.5,
+        "hle": 25.2
+      }
+    },
+    {
+      "subject": "meta-llama/Llama-3.1-405B-Instruct",
+      "refs": [],
+      "scores": {
+        "swe-pro": 11.18
+      }
+    },
+    {
+      "subject": "meta-llama/Llama-3.1-8B-Instruct",
+      "refs": [],
+      "scores": {
+        "gsm8k": 84.5,
+        "mmlu-pro": 48.3,
+        "gpqa": 30.4
+      }
+    },
+    {
+      "subject": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+      "refs": [],
+      "scores": {
+        "swe-pro": 5.24
+      }
+    },
+    {
+      "subject": "microsoft/Phi-3.5-mini-instruct",
+      "refs": [],
+      "scores": {
+        "gsm8k": 86.2
+      }
+    },
+    {
+      "subject": "miromind-ai/MiroThinker-v1.5-235B",
+      "refs": [],
+      "scores": {
+        "hle": 39.2
+      }
+    },
+    {
+      "subject": "miromind-ai/MiroThinker-v1.5-30B",
+      "refs": [],
+      "scores": {
+        "hle": 31
+      }
+    },
+    {
+      "subject": "moonshotai/Kimi-K2-Instruct",
+      "refs": [],
+      "scores": {
+        "terminal-bench": 27.8,
+        "swe-pro": 27.67
+      }
+    },
+    {
+      "subject": "moonshotai/Kimi-K2-Instruct-0905",
+      "refs": [],
+      "scores": {
+        "evasion-bench": 66.68
+      }
+    },
+    {
+      "subject": "moonshotai/Kimi-K2-Thinking",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 84.6,
+        "gpqa": 84.5,
+        "hle": 23.9,
+        "terminal-bench": 35.7
+      }
+    },
+    {
+      "subject": "moonshotai/Kimi-K2.5",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 87.1,
+        "gpqa": 87.6,
+        "hle": 50.2,
+        "swe-verified": 70.8,
+        "aime2026": 95.83,
+        "hmmt2026": 87.12,
+        "terminal-bench": 43.2
+      }
+    },
+    {
+      "subject": "nanonets/Nanonets-OCR2-3B",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 69.5
+      }
+    },
+    {
+      "subject": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 78.3,
+        "hle": 15.5
+      }
+    },
+    {
+      "subject": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 78.1,
+        "hle": 10.2
+      }
+    },
+    {
+      "subject": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 83.73,
+        "gpqa": 79.23,
+        "hle": 18.26,
+        "swe-verified": 53.73,
+        "terminal-bench": 31
+      }
+    },
+    {
+      "subject": "nvidia/Nemotron-Orchestrator-8B",
+      "refs": [],
+      "scores": {
+        "hle": 37.1
+      }
+    },
+    {
+      "subject": "openai/gpt-oss-120b",
+      "refs": [],
+      "scores": {
+        "gpqa": 67.1,
+        "hle": 5.2,
+        "swe-verified": 47.9,
+        "swe-pro": 16.2
+      }
+    },
+    {
+      "subject": "openai/gpt-oss-20b",
+      "refs": [],
+      "scores": {
+        "gpqa": 56.8,
+        "hle": 4.2,
+        "swe-verified": 37.4
+      }
+    },
+    {
+      "subject": "openbmb/AgentCPM-Explore",
+      "refs": [],
+      "scores": {
+        "hle": 19.1
+      }
+    },
+    {
+      "subject": "opendatalab/MinerU2.5-2509-1.2B",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 75.2
+      }
+    },
+    {
+      "subject": "rednote-dots-ocr-community/dots.ocr-1.5",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 83.9
+      }
+    },
+    {
+      "subject": "rednote-hilab/dots.ocr",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 79.1
+      }
+    },
+    {
+      "subject": "stepfun-ai/Step-3.5-Flash",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 84.4,
+        "gpqa": 83.5,
+        "hle": 23.1,
+        "swe-verified": 74.4,
+        "aime2026": 96.67,
+        "hmmt2026": 86.36,
+        "terminal-bench": 51
+      }
+    },
+    {
+      "subject": "tiiuae/Falcon-H1R-7B",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 72.1,
+        "hle": 11.1
+      }
+    },
+    {
+      "subject": "zai-org/GLM-4.6",
+      "refs": [],
+      "scores": {
+        "terminal-bench": 24.5,
+        "swe-pro": 9.67
+      }
+    },
+    {
+      "subject": "zai-org/GLM-4.7",
+      "refs": [],
+      "scores": {
+        "mmlu-pro": 84.3,
+        "gpqa": 85.7,
+        "hle": 24.8,
+        "terminal-bench": 33.4,
+        "evasion-bench": 82.91
+      }
+    },
+    {
+      "subject": "zai-org/GLM-4.7-Flash",
+      "refs": [],
+      "scores": {
+        "gpqa": 75.2,
+        "hle": 14.4
+      }
+    },
+    {
+      "subject": "zai-org/GLM-5",
+      "refs": [],
+      "scores": {
+        "gpqa": 86,
+        "hle": 30.5,
+        "swe-verified": 72.8,
+        "aime2026": 95.83,
+        "hmmt2026": 86.36,
+        "terminal-bench": 52.4
+      }
+    },
+    {
+      "subject": "zai-org/GLM-OCR",
+      "refs": [],
+      "scores": {
+        "olm-ocr": 75.2
+      }
+    }
+  ]
+}

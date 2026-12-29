@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.cache/
+.env*
+*.log
+playwright-report/
+test-results/
+docs/.vizepress/cache/
+/dist-next/
+/measurements.json
+
+__pycache__/
+*.gguf
+
+# Private inbox files, including SQLite journals
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.taste-skill/
