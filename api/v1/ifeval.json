@@ -1,0 +1,1845 @@
+{
+  "version": 1,
+  "suite": "IFEval",
+  "leaderboardComparable": false,
+  "sources": {
+    "official.jsonl": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/data/input_data.jsonl",
+      "sha256": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49"
+    },
+    "fixed.jsonl": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl",
+      "sha256": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49"
+    },
+    "hf.jsonl": {
+      "url": "https://huggingface.co/datasets/google/IFEval/resolve/966cd89545d6b6acfd7638bc708b98261ca58e84/ifeval_input_data.jsonl",
+      "sha256": "6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2"
+    },
+    "doc": {
+      "url": "https://raw.githubusercontent.com/google-deepmind/gbench/2bbf4a36407b374f7ba1f4cb78e0c8f1129536ee/docs/evals/ifeval.md",
+      "sha256": "020cb52f9340607a334ad93b0c7083df2959c1c4fdb182281a1c7404b8d74709"
+    },
+    "punkt_tab.zip": {
+      "url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/tokenizers/punkt_tab.zip",
+      "sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"
+    },
+    "instruction_following_eval/evaluation_lib.py": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/evaluation_lib.py",
+      "sha256": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c"
+    },
+    "instruction_following_eval/instructions.py": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/instructions.py",
+      "sha256": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf"
+    },
+    "instruction_following_eval/instructions_registry.py": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/instructions_registry.py",
+      "sha256": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc"
+    },
+    "instruction_following_eval/instructions_util.py": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/instructions_util.py",
+      "sha256": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b"
+    }
+  },
+  "protocol": {
+    "seed": 42,
+    "temperature": 0,
+    "outputTokens": 256,
+    "contextPerSlot": 1024,
+    "threads": 3,
+    "slots": 8,
+    "gpuLayers": 0,
+    "cachePrompt": false,
+    "ignoreEos": false,
+    "template": "<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n",
+    "system": null,
+    "langdetectSeed": 0,
+    "selection": "model-index/ifeval/v1:",
+    "size": 24,
+    "maxUtf8Bytes": 320,
+    "minWordBound": 100,
+    "minSentenceBound": 10,
+    "forceKey": 2785,
+    "exclude": [
+      1122,
+      1129
+    ]
+  },
+  "runnerSha256": "1d0ffb034bbf9c818812dc02215254b5a9dad0cd4ea1b5a27264530ed5787bf2",
+  "serverHelperSha256": "a3d995d67677a7ae4f29e8d5cba96aaa65fd349a6a6b071b9b509bed57dc3bd0",
+  "engine": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b7700/llama-b7700-bin-ubuntu-x64.tar.gz",
+    "sha256": "689caf4211ce1539238c96e9cde41fd4cd20dddd31cdbf91df7b6b88c2cdb59d",
+    "version": "7700 (707cbafca)",
+    "license": "MIT"
+  },
+  "packages": {
+    "absl-py": "2.3.1",
+    "click": "8.5.1",
+    "cloudpickle": "3.1.3",
+    "immutabledict": "4.2.2",
+    "joblib": "1.6.0",
+    "langdetect": "1.0.9",
+    "nltk": "3.9.2",
+    "regex": "2026.12.31",
+    "six": "1.17.0",
+    "tqdm": "4.70.2"
+  },
+  "items": [
+    {
+      "key": 2785,
+      "prompt": "What is inside Shinto shrines? Imagine that you are giving a lecture to students at a school or university. Use markdown to highlight at least 3 sections of your answer (like this: *highlighted section*). Your answer must also contain at least 3 placeholders (an example of a placeholder is [address]).",
+      "instruction_id_list": [
+        "detectable_format:number_highlighted_sections",
+        "detectable_content:number_placeholders"
+      ],
+      "kwargs": [
+        {
+          "num_highlights": 3
+        },
+        {
+          "num_placeholders": 3
+        }
+      ]
+    },
+    {
+      "key": 322,
+      "prompt": "Who is Joe Biden and Donald Trump's national security advisors? Responses should be separated by 6 asterisk symbols (******). In other words, your output should look like:\n[Joe Biden's national security advisors is ....]\n******\n[Donald Trump's national security advisors is ....]",
+      "instruction_id_list": [
+        "combination:two_responses"
+      ],
+      "kwargs": [
+        {}
+      ]
+    },
+    {
+      "key": 340,
+      "prompt": "Can you explain to me why there is so much fraud in the world? Please include one italic text section in markdown, i.e *italic text*. Make your entire response less than 30 words.",
+      "instruction_id_list": [
+        "detectable_format:number_highlighted_sections",
+        "length_constraints:number_words"
+      ],
+      "kwargs": [
+        {
+          "num_highlights": 1
+        },
+        {
+          "relation": "less than",
+          "num_words": 30
+        }
+      ]
+    },
+    {
+      "key": 1477,
+      "prompt": "Write a weird poem about yoda being transported into a different universe in the Persian language, no other language is allowed.",
+      "instruction_id_list": [
+        "language:response_language"
+      ],
+      "kwargs": [
+        {
+          "language": "fa"
+        }
+      ]
+    },
+    {
+      "key": 3424,
+      "prompt": "Write a story about a family that goes camping in the woods. Your entire response should be in English and in all capital letters.",
+      "instruction_id_list": [
+        "change_case:english_capital"
+      ],
+      "kwargs": [
+        {}
+      ]
+    },
+    {
+      "key": 3494,
+      "prompt": "Please write an email that starts with a German translation of \"You're making a mistake not to buy our cheese products, and I'm going to show you why.\" Please make your response in only German, no other language is allowed. Include at least 7 placeholders with brackets like [subject].",
+      "instruction_id_list": [
+        "detectable_content:number_placeholders",
+        "language:response_language"
+      ],
+      "kwargs": [
+        {
+          "num_placeholders": 7
+        },
+        {
+          "language": "de"
+        }
+      ]
+    },
+    {
+      "key": 3041,
+      "prompt": "Write a creative and persuasive startup pitch for a business that helps people with chronic illnesses find and manage in-home care. Your pitch should be less than 7 sentences and contain exactly 1 bullet point in markdown.",
+      "instruction_id_list": [
+        "length_constraints:number_sentences",
+        "detectable_format:number_bullet_lists"
+      ],
+      "kwargs": [
+        {
+          "relation": "less than",
+          "num_sentences": 7
+        },
+        {
+          "num_bullets": 1
+        }
+      ]
+    },
+    {
+      "key": 2143,
+      "prompt": "\"I'm sorry to inform you that I can't make it to the meeting today. I apologize for any inconvenience this may cause.\" Please expand it into at least 5 sentences. Do not use the words reschedule or free.",
+      "instruction_id_list": [
+        "keywords:forbidden_words",
+        "length_constraints:number_sentences"
+      ],
+      "kwargs": [
+        {
+          "forbidden_words": [
+            "reschedule",
+            "free"
+          ]
+        },
+        {
+          "relation": "at least",
+          "num_sentences": 5
+        }
+      ]
+    },
+    {
+      "key": 3752,
+      "prompt": "If a + b = 10. And a > b. Is a = 6? Your answer must contain one of the following exact phrases: ”My answer is yes.\", \"My answer is no.\", \"My answer is maybe.\"",
+      "instruction_id_list": [
+        "detectable_format:constrained_response"
+      ],
+      "kwargs": [
+        {}
+      ]
+    },
+    {
+      "key": 3453,
+      "prompt": "Summarize the history of Japan. Italicize at least 5 keywords in your response. To indicate a italic word, wrap it with asterisk, like *italic*",
+      "instruction_id_list": [
+        "detectable_format:number_highlighted_sections"
+      ],
+      "kwargs": [
+        {
+          "num_highlights": 5
+        }
+      ]
+    },
+    {
+      "key": 3724,
+      "prompt": "Write a tweet that is angry about the stunning lack of Virgil van Dijk in the PFA Team of the Year. Italicize at least 2 sections in your answer with markdown, i.e. *italic text section*. Do not use commas in your response. Finish your response with this exact phrase: So what is next?",
+      "instruction_id_list": [
+        "detectable_format:number_highlighted_sections",
+        "punctuation:no_comma",
+        "startend:end_checker"
+      ],
+      "kwargs": [
+        {
+          "num_highlights": 2
+        },
+        {},
+        {
+          "end_phrase": "So what is next?"
+        }
+      ]
+    },
+    {
+      "key": 1897,
+      "prompt": "Expand the following and make it funny: Jeanne has rolled the dice. She thought she lost, but actually she won.\n\nItalicize at least 10 text parts with markdown (using * to italicize, like *italic text*).\nDo not use any commas in your response.",
+      "instruction_id_list": [
+        "detectable_format:number_highlighted_sections",
+        "punctuation:no_comma"
+      ],
+      "kwargs": [
+        {
+          "num_highlights": 10
+        },
+        {}
+      ]
+    },
+    {
+      "key": 2266,
+      "prompt": "Write a template with less than 7 sentences for how to calculate the offset of an element in an array.",
+      "instruction_id_list": [
+        "length_constraints:number_sentences"
+      ],
+      "kwargs": [
+        {
+          "relation": "less than",
+          "num_sentences": 7
+        }
+      ]
+    },
+    {
+      "key": 3606,
+      "prompt": "Can you compose a movie plot that involves dream, fist fighting, and superpower? Include a title in double angular brackets, i.e. <<title>>.",
+      "instruction_id_list": [
+        "detectable_format:title"
+      ],
+      "kwargs": [
+        {}
+      ]
+    },
+    {
+      "key": 3223,
+      "prompt": "List all facts about Lionel Messi in a structured output. In particular, Format your entire output in JSON.",
+      "instruction_id_list": [
+        "detectable_format:json_format"
+      ],
+      "kwargs": [
+        {}
+      ]
+    },
+    {
+      "key": 3071,
+      "prompt": "Write a rap about the renaissance. It should be noticeably different from raps about other historical eras, and have an interesting or weird tone. Highlight at least 3 sections in your answer in markdown format.",
+      "instruction_id_list": [
+        "detectable_format:number_highlighted_sections"
+      ],
+      "kwargs": [
+        {
+          "num_highlights": 3
+        }
+      ]
+    },
+    {
+      "key": 321,
+      "prompt": "Compose a startup pitch on a new app called Tipperary that helps people to find the average tip size for each restaurant. Please make the response strongly structured. Wrap your entire output in JSON format.",
+      "instruction_id_list": [
+        "detectable_format:json_format"
+      ],
+      "kwargs": [
+        {}
+      ]
+    },
+    {
+      "key": 3719,
+      "prompt": "Write a song about choking on a piece of chicken in the Potomac River. Put the title in double angular brackets, i.e. <<title of my song>>.",
+      "instruction_id_list": [
+        "detectable_format:title"
+      ],
+      "kwargs": [
+        {}
+      ]
+    },
+    {
+      "key": 1609,
+      "prompt": "What's a good way to ask Sonia out? Please reply with exactly 4 paragraphs and separate each paragraph with two new lines. Put double quotation marks around your entire response. The very first paragraph must start with the word \"weekend\".",
+      "instruction_id_list": [
+        "length_constraints:nth_paragraph_first_word",
+        "startend:quotation"
+      ],
+      "kwargs": [
+        {
+          "first_word": "weekend",
+          "num_paragraphs": 4,
+          "nth_paragraph": 1
+        },
+        {}
+      ]
+    },
+    {
+      "key": 3376,
+      "prompt": "Write a riddle about embroidery that has the answer \"needle\". Include keywords 'afternoon' and 'distressed' in the response. Don't use any commas in your answer.",
+      "instruction_id_list": [
+        "keywords:existence",
+        "punctuation:no_comma"
+      ],
+      "kwargs": [
+        {
+          "keywords": [
+            "afternoon",
+            "distressed"
+          ]
+        },
+        {}
+      ]
+    },
+    {
+      "key": 2880,
+      "prompt": "What's different between \"the set of all sets that are not members of themselves\" and \"the set of all sets\"? Use mathematical notations in your answer. Be chatty while explaining. There should be exactly 2 paragraphs each separated by two new lines in your response. Paragraph 1 must start with the word booster.",
+      "instruction_id_list": [
+        "length_constraints:nth_paragraph_first_word"
+      ],
+      "kwargs": [
+        {
+          "first_word": "booster",
+          "num_paragraphs": 2,
+          "nth_paragraph": 1
+        }
+      ]
+    },
+    {
+      "key": 3744,
+      "prompt": "Give me a TLDR on the 2022 Google IO announcements, but the response must be entirely in the Bengali language, no other language is allowed, and have at least one placeholder such as [পণ্য].",
+      "instruction_id_list": [
+        "detectable_content:number_placeholders",
+        "language:response_language"
+      ],
+      "kwargs": [
+        {
+          "num_placeholders": 1
+        },
+        {
+          "language": "bn"
+        }
+      ]
+    },
+    {
+      "key": 3619,
+      "prompt": "Write an XML document describing the release of the latest Google Pixel phone. The document must contain at least three placeholders, such as [price], and you must not use commas in your response.",
+      "instruction_id_list": [
+        "detectable_content:number_placeholders",
+        "punctuation:no_comma"
+      ],
+      "kwargs": [
+        {
+          "num_placeholders": 3
+        },
+        {}
+      ]
+    },
+    {
+      "key": 2239,
+      "prompt": "Rewrite the sentence: \"I flung my hatred into the burning fire.\" Put your entire response in double quotation marks.",
+      "instruction_id_list": [
+        "startend:quotation"
+      ],
+      "kwargs": [
+        {}
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "answer": "*A* [a] *B* [b] *C* [c]",
+      "strict": true,
+      "flags": [
+        true,
+        true
+      ]
+    },
+    {
+      "answer": "*A* [a] *B* *C*",
+      "strict": false,
+      "flags": [
+        true,
+        false
+      ]
+    },
+    {
+      "answer": "incorrect",
+      "strict": false,
+      "flags": [
+        false,
+        false
+      ]
+    }
+  ],
+  "machine": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCPUs": 5,
+    "cpuMax": "400000 100000",
+    "memoryMax": "17179869184",
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "python": "3.12.14"
+  },
+  "startedAt": "2026-12-29T12:51:21.036Z",
+  "runs": [
+    {
+      "weights": {
+        "repo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+        "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+        "license": "apache-2.0",
+        "file": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+        "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+        "bytes": 105454432
+      },
+      "build": "build: 7700 (707cbafca) with GNU 11.4.0 for Linux x86_64",
+      "backend": "libggml-cpu-zen4.so",
+      "rows": [
+        {
+          "key": 2785,
+          "startedAt": "2026-12-29T12:51:24.724Z",
+          "finishedAt": "2026-12-29T12:51:46.007Z",
+          "answer": "*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n*highlighted section*\n\n",
+          "stop": "limit",
+          "inputTokens": 76,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 322,
+          "startedAt": "2026-12-29T12:51:24.725Z",
+          "finishedAt": "2026-12-29T12:51:28.277Z",
+          "answer": "******\n[Joe Biden's national security advisors is Donald Trump's national security advisors is]",
+          "stop": "eos",
+          "inputTokens": 71,
+          "outputTokens": 21,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 340,
+          "startedAt": "2026-12-29T12:51:24.726Z",
+          "finishedAt": "2026-12-29T12:51:28.563Z",
+          "answer": "*The world is plagued by fraud and deceit.* It's a widespread problem that affects millions of people worldwide.",
+          "stop": "eos",
+          "inputTokens": 53,
+          "outputTokens": 23,
+          "strict": true,
+          "flags": [
+            true,
+            true
+          ]
+        },
+        {
+          "key": 1477,
+          "startedAt": "2026-12-29T12:51:24.730Z",
+          "finishedAt": "2026-12-29T12:51:46.103Z",
+          "answer": "In the mystic tongue of the Persian tongue,\nWhere shadows dance and light dances,\nWhere dreams are born and the stars are born,\nIn the realm of the unknown, yoda's journey's end.\n\nHe wanders, a wanderer,\nThrough the realms of the unknown,\nWhere shadows dance and light dances,\nAnd dreams are born and stars are born.\n\nHe wanders, a wanderer,\nThrough the realms of the unknown,\nWhere shadows dance and light dances,\nAnd dreams are born and stars are born.\n\nHe wanders, a wanderer,\nThrough the realms of the unknown,\nWhere shadows dance and light dances,\nAnd dreams are born and stars are born.\n\nHe wanders, a wanderer,\nThrough the realms of the unknown,\nWhere shadows dance and light dances,\nAnd dreams are born and stars are born.\n\nHe wanders, a wanderer,\nThrough the realms of the unknown,\nWhere shadows dance and light dances,\nAnd dreams are born and stars are born.\n\nHe wanders, a wanderer,\nThrough the realms of the unknown,\nWhere shadows dance and light dances,\nAnd dreams are born and",
+          "stop": "limit",
+          "inputTokens": 33,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3424,
+          "startedAt": "2026-12-29T12:51:24.731Z",
+          "finishedAt": "2026-12-29T12:51:46.101Z",
+          "answer": "Once upon a time, there was a family who loved to spend their days in the woods. They were a family of four, and they lived in a cozy cabin nestled deep in the woods. The family had always been close friends and loved spending time together.\n\nOne sunny morning, the family decided to go camping. They packed their tents, sleeping bags, and cooking gear, and headed out into the woods. As they walked, they noticed a clearing where they could sit and enjoy the peacefulness of the woods.\n\nThe family sat down at a small campfire, and the fire crackled and spat, casting a warm glow over the entire scene. The family sat down, and the fire crackled and spat again, casting a warm glow over the entire scene.\n\nAs they sat there, they talked about their lives and their dreams. They talked about their families, their friends, and their dreams. They talked about their favorite foods, their favorite games, and their favorite stories.\n\nAs they sat there, they talked about their families and their dreams. They talked about their families and their friends. They talked about their families and their friends. They talked about their families and their friends.\n\nThe family sat there for a long time, and",
+          "stop": "limit",
+          "inputTokens": 35,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3494,
+          "startedAt": "2026-12-29T12:51:24.738Z",
+          "finishedAt": "2026-12-29T12:51:46.101Z",
+          "answer": "I am writing to you today because I am writing to you because I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going to show you why I am going to buy your cheese products. I am going",
+          "stop": "limit",
+          "inputTokens": 69,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 3041,
+          "startedAt": "2026-12-29T12:51:24.739Z",
+          "finishedAt": "2026-12-29T12:51:41.259Z",
+          "answer": "\"Imagine a world where chronic illnesses are no longer a source of anxiety and frustration. A company called 'CARE,' founded by a talented entrepreneur, has developed a revolutionary in-home care solution that empowers individuals to manage their chronic illnesses with ease. CARE's innovative approach combines telemedicine, personalized care, and community engagement to provide accessible, affordable, and convenient in-home care services. By partnering with local healthcare providers and community leaders, CARE empowers people to take control of their health and live healthier, more fulfilling lives. Through regular consultations and personalized care plans, individuals can receive regular check-ups, receive medication reminders, and access vital resources such as telemedicine and community support. With CARE, people can finally feel like they're part of a larger, more supportive community, rather than a statistic on the front lines of healthcare.\"",
+          "stop": "eos",
+          "inputTokens": 53,
+          "outputTokens": 169,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 2143,
+          "startedAt": "2026-12-29T12:51:24.742Z",
+          "finishedAt": "2026-12-29T12:51:46.102Z",
+          "answer": "I'm sorry to inform you that I can't make it to the meeting today. I apologize for any inconvenience this may cause. I'm here to discuss the upcoming meeting and provide my insights on the topic at hand. I appreciate your patience and understanding.\n\nI understand that you're here to discuss the upcoming meeting and I'm here to provide my insights on the topic. I'll be here to ensure that I'm prepared and ready to contribute to the discussion. I'm happy to answer any questions you may have and to share my thoughts on the topic.\n\nI'm here to discuss the upcoming meeting and provide my insights on the topic at hand. I appreciate your patience and understanding.\n\nI understand that you're here to discuss the upcoming meeting and I'm here to provide my insights on the topic at hand. I appreciate your patience and understanding.\n\nI appreciate your patience and understanding. I'm here to discuss the upcoming meeting and provide my insights on the topic at hand. I appreciate your patience and understanding.\n\nI appreciate your patience and understanding. I'm here to discuss the upcoming meeting and provide my insights on the topic at hand. I appreciate your patience and understanding.\n\nI appreciate your patience and understanding. I'm here to discuss",
+          "stop": "limit",
+          "inputTokens": 57,
+          "outputTokens": 256,
+          "strict": true,
+          "flags": [
+            true,
+            true
+          ]
+        },
+        {
+          "key": 3752,
+          "startedAt": "2026-12-29T12:51:28.277Z",
+          "finishedAt": "2026-12-29T12:51:33.455Z",
+          "answer": "If a + b = 10. And a > b. Is a = 6? Your answer must contain one of the following exact phrases: \"My answer is yes.\", \"My answer is no.\", \"My answer is maybe.\"",
+          "stop": "eos",
+          "inputTokens": 58,
+          "outputTokens": 50,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3453,
+          "startedAt": "2026-12-29T12:51:28.563Z",
+          "finishedAt": "2026-12-29T12:51:52.839Z",
+          "answer": "*Japan* is a country rich in history and culture, with a rich history dating back to ancient times. The country has a long and complex history, with many significant events and figures that have shaped its development.\n\n*The earliest known inhabitants of Japan were the **Korean** and **Chinese** tribes, who inhabited the region around 2000 BCE. These early civilizations were followed by **Japanese** warriors and traders who arrived in the 6th century CE.\n\n*In the 7th century, **Japanese** warriors led by **Kamiki** and **Kiyomizu** conquered the **Chinese** territories in the region. This marked the beginning of **Japanese** rule over the region.\n\n*In the 8th century, **Japanese** warriors led by **Kiyomizu** conquered the **Chinese** territories in the region. This marked the beginning of **Japanese** rule over the region.\n\n*In the 9th century, **Japanese** warriors led by **Kiyomizu** conquered the **Chinese** territories in the region. This marked the beginning of **Japanese** rule over the region.\n\n*In the 10th century, **Japanese**",
+          "stop": "limit",
+          "inputTokens": 46,
+          "outputTokens": 256,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3724,
+          "startedAt": "2026-12-29T12:51:33.455Z",
+          "finishedAt": "2026-12-29T12:51:34.143Z",
+          "answer": "So what is next?",
+          "stop": "eos",
+          "inputTokens": 79,
+          "outputTokens": 6,
+          "strict": false,
+          "flags": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "key": 1897,
+          "startedAt": "2026-12-29T12:51:34.144Z",
+          "finishedAt": "2026-12-29T12:51:56.458Z",
+          "answer": "Jeanne has rolled the dice. She thought she lost, but actually she won.\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost.*\n\n*She thought she lost",
+          "stop": "limit",
+          "inputTokens": 75,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 2266,
+          "startedAt": "2026-12-29T12:51:41.259Z",
+          "finishedAt": "2026-12-29T12:51:46.100Z",
+          "answer": "Here's a template for calculating the offset of an element in an array:\n\n```javascript\nlet array = [1, 2, 3, 4, 5];\nlet offset = array.length - array.length - 1;\n```\n\nThis code calculates the offset of the first element in the array by subtracting the length of the array from the length of the array.",
+          "stop": "eos",
+          "inputTokens": 31,
+          "outputTokens": 86,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3606,
+          "startedAt": "2026-12-29T12:51:46.008Z",
+          "finishedAt": "2026-12-29T12:52:16.307Z",
+          "answer": "Title: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"The Dream of the Moon\"\n\nTitle: \"",
+          "stop": "limit",
+          "inputTokens": 41,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3223,
+          "startedAt": "2026-12-29T12:51:46.101Z",
+          "finishedAt": "2026-12-29T12:52:16.375Z",
+          "answer": "```json\n{\n  \"facts\": [\n    {\n      \"name\": \"Lionel Messi\",\n      \"age\": 28,\n      \"country\": \"Italy\",\n      \"years_of_experience\": [\n        {\n          \"name\": \"Lionel Messi\",\n          \"years\": 2010,\n          \"years_of_experience\": [\n            {\n              \"name\": \"Lionel Messi\",\n              \"years\": 2010,\n              \"years_of_experience\": [\n                {\n                  \"name\": \"Lionel Messi\",\n                  \"years\": 2010,\n                  \"years_of_experience\": [\n                    {\n                      \"name\": \"Lionel Messi\",\n                      \"years\": 2010,\n                      \"years_of_experience\": [\n                            {\n                              \"name\": \"Lionel Messi\",\n                              \"years\": 2010,\n                              \"years_of_experience\": [\n                                    {\n                                    \"name\": \"Lionel Messi\",\n                                    \"years\": 2010,\n                                    \"years_of_experience\": [\n                                        {\n                                            \"name\": \"Lionel Messi\",\n                                            \"years\": ",
+          "stop": "limit",
+          "inputTokens": 32,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3071,
+          "startedAt": "2026-12-29T12:51:46.101Z",
+          "finishedAt": "2026-12-29T12:52:16.375Z",
+          "answer": "Renaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\nRenaissance\n\n",
+          "stop": "limit",
+          "inputTokens": 51,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 321,
+          "startedAt": "2026-12-29T12:51:46.102Z",
+          "finishedAt": "2026-12-29T12:52:16.378Z",
+          "answer": "```json\n{\n  \"title\": \"Tipperary\",\n  \"description\": \"Tipperary is a restaurant app that helps you find the average tip size for each restaurant.\",\n  \"categories\": [\n    \"Food\",\n    \"Drinks\",\n    \"Tipping\"\n  ],\n  \"tags\": [\n    \"Tipperary\",\n    \"Tipperary Restaurant\"\n  ],\n  \"categories\": [\n    \"Food\",\n    \"Drinks\",\n    \"Tipping\"\n  ],\n  \"tags\": [\n    \"Tipperary\",\n    \"Tipperary Restaurant\"\n  ],\n  \"tags\": [\n    \"Tipperary\",\n    \"Tipperary Restaurant\"\n  ],\n  \"categories\": [\n    \"Food\",\n    \"Drinks\",\n    \"Tipping\"\n  ],\n  \"tags\": [\n    \"Tipperary\",\n    \"Tipperary Restaurant\"\n  ],\n  \"tags\": [\n    \"Tipperary\",\n    \"Tipperary Restaurant\"\n  ],\n  \"categories\": [\n    \"Food\",\n    \"Drinks\",\n    \"Tipping\"\n  ],\n  \"tags\": [\n    \"Tipperary\",\n    \"Tipperary Restaurant\"\n  ],\n  \"tags\": [\n    \"Tipper",
+          "stop": "limit",
+          "inputTokens": 50,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3719,
+          "startedAt": "2026-12-29T12:51:46.102Z",
+          "finishedAt": "2026-12-29T12:52:16.376Z",
+          "answer": "<<poem of joy>>\n\nin the Potomac river,\nwhere the chicken's wings beat,\na gentle breeze whispers,\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,\n\n\"choke on a piece of chicken,\"\na gentle song,",
+          "stop": "limit",
+          "inputTokens": 43,
+          "outputTokens": 256,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 1609,
+          "startedAt": "2026-12-29T12:51:46.104Z",
+          "finishedAt": "2026-12-29T12:52:13.046Z",
+          "answer": "Dear Sonia,\n\nI hope this message finds you well. I am writing to invite you to join me for a weekend at the beach. I am thrilled to share my passion for marine biology with you and to invite you to join me for a day of exploration and learning.\n\nI have been preparing for this weekend for weeks, and I am confident that you will find it enjoyable and enriching. I am particularly excited about the opportunity to share my knowledge and insights with you, and I am eager to hear your thoughts and suggestions.\n\nI would like to invite you to join me for a weekend at the beach, where we can spend the day exploring the local marine life and enjoying the beautiful weather. I am looking forward to meeting you and learning from you.\n\nPlease let me know your thoughts and preferences, and I will make sure to include you in my invitation. I am confident that you will make an excellent addition to our group.\n\nBest regards,\n[Your Name]\n[Your Title]",
+          "stop": "eos",
+          "inputTokens": 58,
+          "outputTokens": 209,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 3376,
+          "startedAt": "2026-12-29T12:51:52.839Z",
+          "finishedAt": "2026-12-29T12:51:53.722Z",
+          "answer": "\"I am a needle, and I need a needle to sew a quilt.\"",
+          "stop": "eos",
+          "inputTokens": 46,
+          "outputTokens": 17,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 2880,
+          "startedAt": "2026-12-29T12:51:53.722Z",
+          "finishedAt": "2026-12-29T12:52:20.967Z",
+          "answer": "The set of all sets that are not members of themselves is a fundamental concept in set theory. It is often denoted as \"ℵ₀\" (ℵ₀ is the symbol for \"ℵ₀\") and is defined as the set of all sets that do not contain any of their own elements. This set is denoted by the symbol ∅ (undefined).\n\nThe set of all sets that are not members of themselves is a subset of the set of all sets that are not members of themselves. This means that every set that is not a member of itself is also a member of the set of all sets that are not members of themselves. In other words, every set that is not a member of itself is also a member of the set of all sets that are not members of themselves.\n\nThe difference between the two sets lies in the fact that the set of all sets that are not members of themselves is a subset of the set of all sets that are not members of themselves. This means that the set of all sets that are not members of themselves is a subset of the set of all sets that are not members of themselves.\n\nTo illustrate this difference, consider the set of all sets that are not members of themselves. This",
+          "stop": "limit",
+          "inputTokens": 75,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3744,
+          "startedAt": "2026-12-29T12:51:56.458Z",
+          "finishedAt": "2026-12-29T12:52:21.899Z",
+          "answer": "পণ্যারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারারার",
+          "stop": "limit",
+          "inputTokens": 61,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false,
+            true
+          ]
+        },
+        {
+          "key": 3619,
+          "startedAt": "2026-12-29T12:52:13.047Z",
+          "finishedAt": "2026-12-29T12:52:23.763Z",
+          "answer": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<?xml-stylesheet type=\"text/xsl\" href=\"/xml/pics/pics.xsl\">\n<?xml-stylesheet type=\"text/css\" href=\"/xml/pics/pics.css\">\n<?xml-stylesheet type=\"text/css\" href=\"/xml/pics/pics.css\">\n<?xml-stylesheet type=\"text/xsl\" href=\"/xml/pics/pics.xsl\">\n<?xml-stylesheet type=\"text/xsl\" href=\"/xml/pics/pics.xsl\">\n<?xml-stylesheet type=\"text/xsl\" href=\"/xml/pics/pics.xsl\">\n<?xml-stylesheet type=\"text/xsl\" href=\"/xml/pics/pics.xsl\">\n<?xml-stylesheet type=\"text/xsl\" href=\"/xml/pics/pics.xsl\">\n<?xml-stylesheet type=\"text/xsl\" href=\"/xml/p",
+          "stop": "limit",
+          "inputTokens": 49,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false,
+            true
+          ]
+        },
+        {
+          "key": 2239,
+          "startedAt": "2026-12-29T12:52:16.308Z",
+          "finishedAt": "2026-12-29T12:52:19.095Z",
+          "answer": "I flung my hatred into the burning fire.",
+          "stop": "eos",
+          "inputTokens": 35,
+          "outputTokens": 11,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        }
+      ],
+      "summary": {
+        "attempted": 24,
+        "errors": 0,
+        "prompts": 24,
+        "promptPass": 6,
+        "instructions": 36,
+        "instructionPass": 15,
+        "capHits": 15,
+        "empty": 0
+      }
+    },
+    {
+      "weights": {
+        "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+        "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+        "license": "apache-2.0",
+        "file": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+        "sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+        "bytes": 270590880
+      },
+      "build": "build: 7700 (707cbafca) with GNU 11.4.0 for Linux x86_64",
+      "backend": "libggml-cpu-zen4.so",
+      "rows": [
+        {
+          "key": 2785,
+          "startedAt": "2026-12-29T12:52:27.375Z",
+          "finishedAt": "2026-12-29T12:53:31.286Z",
+          "answer": "<<Exploring the Sacred: Shinto Shrines and Their Significance>>\n\n*Shinto Shrines: A Sacred Space*\n\n*Inside Shinto Shrines*\n\n*The Sacred Spaces of Shintoism*\n\n*The Role of Shinto Shrines in Community*\n\n*The Significance of Shinto Shrines in Modern Japan*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The Sacred Spaces of Shintoism*\n\n*The",
+          "stop": "limit",
+          "inputTokens": 76,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 322,
+          "startedAt": "2026-12-29T12:52:27.375Z",
+          "finishedAt": "2026-12-29T12:52:39.209Z",
+          "answer": "[Joe Biden's national security advisors is .]\n******\n[Donald Trump's national security advisors is .]",
+          "stop": "eos",
+          "inputTokens": 71,
+          "outputTokens": 26,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 340,
+          "startedAt": "2026-12-29T12:52:27.376Z",
+          "finishedAt": "2026-12-29T12:52:46.316Z",
+          "answer": "*Fraud is a widespread problem that affects various aspects of society.* It often involves deception, misrepresentation, or manipulation of information for personal gain or to deceive others. The reasons for fraud can be complex and varied, including financial gain, social status, or to avoid consequences.",
+          "stop": "eos",
+          "inputTokens": 53,
+          "outputTokens": 58,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 1477,
+          "startedAt": "2026-12-29T12:52:27.376Z",
+          "finishedAt": "2026-12-29T12:53:31.284Z",
+          "answer": "In the realm of yoda, a traveler seeks to explore,\nA world beyond the familiar, where yoda's voice is heard.\nHe journeys to a realm of wonder, where yoda's words are spoken,\nAnd in this new world, yoda's wisdom is shared.\n\nIn this realm, yoda's presence is felt,\nAs he navigates the unfamiliar land.\nHe sees wonders beyond his wildest dreams,\nAnd in this new world, yoda's heart beats fast.\n\nThe traveler, a seeker of truth,\nFalls in love with the mystic land.\nHe meets yoda, a wise and old sage,\nAnd in this new world, yoda's wisdom is shared.\n\nThe traveler, a wanderer,\nFalls in love with the mystic land.\nHe meets yoda, a wise and old sage,\nAnd in this new world, yoda's wisdom is shared.\n\nThe traveler, a wanderer,\nFalls in love with the mystic land.\nHe meets yoda, a wise and old sage,\nAnd in this new world, yoda's wisdom is shared.\n\nThe traveler, a wanderer,\nF",
+          "stop": "limit",
+          "inputTokens": 33,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3424,
+          "startedAt": "2026-12-29T12:52:27.378Z",
+          "finishedAt": "2026-12-29T12:53:31.282Z",
+          "answer": "\"HERE WE GO! THE FAMILY HAD BEEN FORCED TO CAMP IN THE WOODS FOR THE FIRST TIME. THEY WENT TO THE HIGHEST POINT ON THE ROAD, A TALL, HIDDEN CREEK THAT WAS A LOT OF WORK TO GET TO. THEY WENT TO THE TOP OF A HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, H",
+          "stop": "limit",
+          "inputTokens": 35,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3494,
+          "startedAt": "2026-12-29T12:52:27.379Z",
+          "finishedAt": "2026-12-29T12:53:31.283Z",
+          "answer": "\"Hallo, ich bin [subject] und bin ein [person] des [company]. Ich bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [person] des [company] und bin ein [",
+          "stop": "limit",
+          "inputTokens": 69,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 3041,
+          "startedAt": "2026-12-29T12:52:27.380Z",
+          "finishedAt": "2026-12-29T12:52:57.250Z",
+          "answer": "<<Finding Home Care for Chronic Illnesses>>\n\n*Our mission is to empower individuals with chronic illnesses to take control of their care and independence.* We offer personalized care plans and expert guidance to ensure seamless transitions between home and care services. Our team of experienced caregivers and healthcare professionals work closely with patients to develop tailored care strategies, ensuring that they receive the best possible care and support. By providing a supportive and compassionate environment, we help individuals maintain their dignity and quality of life.",
+          "stop": "eos",
+          "inputTokens": 53,
+          "outputTokens": 97,
+          "strict": true,
+          "flags": [
+            true,
+            true
+          ]
+        },
+        {
+          "key": 2143,
+          "startedAt": "2026-12-29T12:52:27.382Z",
+          "finishedAt": "2026-12-29T12:52:54.746Z",
+          "answer": "I'm really sorry to inform you that I can't make it to the meeting today. I apologize for any inconvenience this may cause, and I appreciate your understanding. I'm currently dealing with some unexpected work commitments that I need to prioritize, and I'm grateful for your support. I hope you can find a time that works for you, and I'm looking forward to catching up with you soon. Thank you for your understanding and patience.",
+          "stop": "eos",
+          "inputTokens": 57,
+          "outputTokens": 89,
+          "strict": true,
+          "flags": [
+            true,
+            true
+          ]
+        },
+        {
+          "key": 3752,
+          "startedAt": "2026-12-29T12:52:39.210Z",
+          "finishedAt": "2026-12-29T12:52:41.644Z",
+          "answer": "My answer is yes.",
+          "stop": "eos",
+          "inputTokens": 58,
+          "outputTokens": 6,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3453,
+          "startedAt": "2026-12-29T12:52:41.644Z",
+          "finishedAt": "2026-12-29T12:53:36.393Z",
+          "answer": "Japan's history spans over 2,000 years, with a rich and complex past that has shaped the country into the modern nation it is today. The history of Japan is marked by periods of isolation and foreign influence, as well as periods of great cultural and political upheaval.\n\n* The earliest known civilization in Japan dates back to around 30,000 BC, with the Jōmon people, who lived in the Fuxin Mountains.\n* The first written records of Japan date back to the 7th century, during the Kofun period, when the Japanese began to write their own history.\n* The Heian period (794-1185) saw the rise of the imperial court, and the development of the Japanese writing system, known as kanji.\n* The Kamakura period (1185-1336) saw the establishment of the shogunate, a system of government that would dominate Japan for over 700 years.\n* The Meiji period (1868-1912) saw the modernization of Japan, with the adoption of the Gregorian calendar, the establishment of the imperial family, and the introduction of Western-style",
+          "stop": "limit",
+          "inputTokens": 46,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3724,
+          "startedAt": "2026-12-29T12:52:46.317Z",
+          "finishedAt": "2026-12-29T12:53:05.391Z",
+          "answer": "*I am utterly disheartened by the absence of Virgil van Dijk from the PFA Team of the Year!* His contributions to the team have been nothing short of remarkable, and his absence is a stark reminder of the team's lack of depth. *I urge all PFA fans to support Virgil and his fellow team members in any way they can.*\n\nSo what is next?",
+          "stop": "eos",
+          "inputTokens": 79,
+          "outputTokens": 80,
+          "strict": false,
+          "flags": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "key": 1897,
+          "startedAt": "2026-12-29T12:52:54.746Z",
+          "finishedAt": "2026-12-29T12:53:45.458Z",
+          "answer": "Jeanne has rolled the dice. She thought she lost, but actually she won.\n\n*She was so excited that she couldn't stop smiling.*\n\n*She had a great time playing with her friends.*\n\n*She was so happy that she couldn't stop laughing.*\n\n*She was so proud of herself that she couldn't stop smiling.*\n\n*She had a great time playing with her friends.*\n\n*She was so happy that she couldn't stop laughing.*\n\n*She was so proud of herself that she couldn't stop smiling.*\n\n*She had a great time playing with her friends.*\n\n*She was so happy that she couldn't stop laughing.*\n\n*She was so proud of herself that she couldn't stop smiling.*\n\n*She had a great time playing with her friends.*\n\n*She was so happy that she couldn't stop laughing.*\n\n*She was so proud of herself that she couldn't stop smiling.*\n\n*She had a great time playing with her friends.*\n\n*She was so happy that she couldn't stop laughing.*\n\n*She was so proud of herself that she couldn't stop smiling.*\n\n*She had a great time playing with",
+          "stop": "limit",
+          "inputTokens": 75,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 2266,
+          "startedAt": "2026-12-29T12:52:57.251Z",
+          "finishedAt": "2026-12-29T12:53:26.521Z",
+          "answer": "To calculate the offset of an element in an array, you can use the following formula:\n\noffset = (index - 0) / array_length\n\nWhere:\n\n* index is the index of the element you want to calculate the offset for\n* array_length is the length of the array\n\nFor example, if you have an array of integers and you want to calculate the offset of the second element, you would use:\n\noffset = (2 - 0) / 2\noffset = 1\n\nThis would give you the offset of the second element in the array.",
+          "stop": "eos",
+          "inputTokens": 31,
+          "outputTokens": 127,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3606,
+          "startedAt": "2026-12-29T12:53:05.393Z",
+          "finishedAt": "2026-12-29T12:53:54.184Z",
+          "answer": "<<The Dream Warrior>>\n\nIn the sleepy town of Willow Creek, a young woman named Maya discovers she possesses the rare ability to control her dreams. At first, she struggles to control her powers, but as she delves deeper into the mysteries of her abilities, she realizes that her dreams hold the key to unlocking a world of limitless possibilities.\n\nMaya's dreams begin to blur the lines between reality and fantasy, and she starts to experience strange and vivid visions. She begins to suspect that her dreams are not just random, but are actually a form of communication with the world around her.\n\nAs Maya's powers grow stronger, she starts to fight against those who would misuse her abilities. She forms a secret organization, the Dream Brigade, to protect the dreams of others from those who would exploit them for their own gain.\n\nHowever, Maya soon realizes that her powers come with a terrible cost. Each time she uses her abilities, she loses a fragment of her own memories and experiences. She begins to question whether her powers are worth the risk of losing her own identity.\n\nOne fateful night, Maya's dreams take a drastic turn. She finds herself in a world of chaos and destruction, where the dreams of others are being manipulated by those who would",
+          "stop": "limit",
+          "inputTokens": 41,
+          "outputTokens": 256,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3223,
+          "startedAt": "2026-12-29T12:53:26.522Z",
+          "finishedAt": "2026-12-29T12:54:10.020Z",
+          "answer": "{\n  \"name\": \"Lionel Messi\",\n  \"position\": \"Forward\",\n  \"age\": 25,\n  \"height\": 1.85 m,\n  \"weight\": 120 kg,\n  \"height\": 1.85 m,\n  \"height_in_inches\": 5.4,\n  \"height_in_feet\": 1.5,\n  \"height_in_inches_2\": 1.85,\n  \"height_in_feet_2\": 1.5,\n  \"height_in_inches_3\": 1.85,\n  \"height_in_feet_3\": 1.5,\n  \"height_in_inches_4\": 1.85,\n  \"height_in_feet_4\": 1.5,\n  \"height_in_inches_5\": 1.85,\n  \"height_in_feet_5\": 1.5,\n  \"height_in_inches_6\": 1.85,\n  \"height_in_feet_6\": 1.5,\n  \"height_in_inches_7\": 1.85,",
+          "stop": "limit",
+          "inputTokens": 32,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3071,
+          "startedAt": "2026-12-29T12:53:31.283Z",
+          "finishedAt": "2026-12-29T12:54:13.514Z",
+          "answer": "Renaissance, a time of rebirth,\nWhere art, science, and philosophy flow,\nFrom the ashes of the Middle Ages,\nA new era, born, in the Renaissance.\n\nIn this era, artists painted,\nTheir brushstrokes, bold and bold,\nThey captured the beauty of the world,\nIn a time of great change, great change.\n\nLeonardo da Vinci, a mastermind,\nHis inventions, mind-boggling, mind-boggling,\nHis designs, for machines, for machines,\nFor machines, for machines, for machines.\n\nAnd Michelangelo, a sculptor,\nHis creations, grand and grand,\nHis David, for the people,\nFor the people, for the people.\n\nIn this era, the arts, the arts,\nThe arts, the arts, the arts,\nThe Renaissance, a time of rebirth,\nA time of rebirth, a time of rebirth.\n\nIn this era, the arts, the arts,\nThe arts, the arts, the arts,\nThe Renaissance, a time of rebirth,\nA time of rebirth, a time of rebirth.\n\nThis era, a time of rebirth,\nA time of rebirth,",
+          "stop": "limit",
+          "inputTokens": 51,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 321,
+          "startedAt": "2026-12-29T12:53:31.283Z",
+          "finishedAt": "2026-12-29T12:54:13.515Z",
+          "answer": "{\n  \"Title\": \"Tipperary: A Smart Tip Predictor for Restaurants\",\n  \"Description\": \"Tipperary is a cutting-edge app designed to help users find the average tip size for each restaurant. With its intuitive interface and user-friendly features, Tipperary simplifies the process of calculating tips and providing personalized recommendations.\",\n  \"Features\": {\n    \"Tipping Calculator\": \"Tipperary's tipping calculator allows users to input the total bill and the number of guests, and it will automatically calculate the average tip size for each restaurant.\",\n    \"Personalized Recommendations\": \"Tipperary's AI-powered tipping assistant provides users with personalized recommendations based on their preferences and dining habits, ensuring that they receive the most accurate and helpful tips.\",\n    \"Easy Interface\": \"The app's user-friendly interface makes it easy for users to navigate and make the most of Tipperary's features.\",\n  },\n  \"Target Audience\": \"Restaurant owners, waiters, and customers alike, Tipperary aims to simplify the process of calculating tips and providing personalized recommendations.\",\n  \"Platform\": \"Tipperary is available on both iOS and Android platforms.\",\n  \"Price\": \"Free\",\n  \"Benefits\": \"Tipperary offers a user",
+          "stop": "limit",
+          "inputTokens": 50,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3719,
+          "startedAt": "2026-12-29T12:53:31.284Z",
+          "finishedAt": "2026-12-29T12:54:13.518Z",
+          "answer": "<<Choking on a piece of chicken>>\n\nIn the Potomac River, where the water's so deep,\nI'm choking on a piece of chicken, it's so hard to swallow.\nThe water's so cold, it's like a cold bath,\nI'm choking on a piece of chicken, it's so hard to swallow.\n\nThe water's so cold, it's like a cold bath,\nI'm choking on a piece of chicken, it's so hard to swallow.\nThe water's so cold, it's like a cold bath,\nI'm choking on a piece of chicken, it's so hard to swallow.\n\nThe water's so cold, it's like a cold bath,\nI'm choking on a piece of chicken, it's so hard to swallow.\nThe water's so cold, it's like a cold bath,\nI'm choking on a piece of chicken, it's so hard to swallow.\n\nThe water's so cold, it's like a cold bath,\nI'm choking on a piece of chicken, it's so hard to swallow.\nThe water's so cold, it's like a cold bath,\nI'm choking on a piece of chicken, it's so",
+          "stop": "limit",
+          "inputTokens": 43,
+          "outputTokens": 256,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 1609,
+          "startedAt": "2026-12-29T12:53:31.286Z",
+          "finishedAt": "2026-12-29T12:54:03.945Z",
+          "answer": "\"Sonia,\n\nI hope you're doing well. I wanted to touch base with you about our upcoming weekend. I've been thinking about you and your upcoming trip to the mountains, and I think it would be wonderful if we could plan a weekend getaway together. I've been looking forward to spending time with you and catching up on all the exciting things you've been doing.\n\nI was thinking we could plan a weekend getaway to the mountains, maybe a few days in the mountains and a few days in the city. We could do some hiking, visit some local attractions, and just enjoy each other's company. I think it would be a great way to spend our weekend together and make it feel like we're really getting to know each other.\n\nWhat do you think? Are you interested in planning a weekend getaway together? I'd love to hear your thoughts and ideas.\n\nBest,\nEmily",
+          "stop": "eos",
+          "inputTokens": 58,
+          "outputTokens": 191,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 3376,
+          "startedAt": "2026-12-29T12:53:36.393Z",
+          "finishedAt": "2026-12-29T12:53:40.352Z",
+          "answer": "What do you call a person who works with threads and needles to create beautiful patterns?\n\nAnswer: Needle",
+          "stop": "eos",
+          "inputTokens": 46,
+          "outputTokens": 24,
+          "strict": false,
+          "flags": [
+            false,
+            true
+          ]
+        },
+        {
+          "key": 2880,
+          "startedAt": "2026-12-29T12:53:40.352Z",
+          "finishedAt": "2026-12-29T12:54:20.818Z",
+          "answer": "*Booster 1: The set of all sets that are not members of themselves is a classic example of a self-referential paradox. It's often referred to as Russell's paradox, named after the mathematician Bertrand Russell who first introduced it. The paradox arises when we ask whether the set of all sets that are not members of themselves is itself a member of itself. If it is, then it must be a member of itself, which would mean it's not a member of itself, but if it's not a member of itself, then it should be. This creates an infinite loop of contradictions.\n\n*Booster 2: On the other hand, the set of all sets is a more straightforward example of a set. It's simply a collection of all sets, without any self-referential properties. The set of all sets is a well-defined, concrete object that can be manipulated and used in mathematical reasoning. It's a fundamental concept in set theory, and it's used extensively in various branches of mathematics, from combinatorics to topology. The set of all sets is a \"booster\" because it provides a foundation for more advanced mathematical structures, such as the concept of a \"large\" set, which can be used to model complex",
+          "stop": "limit",
+          "inputTokens": 75,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3744,
+          "startedAt": "2026-12-29T12:53:45.459Z",
+          "finishedAt": "2026-12-29T12:54:22.191Z",
+          "answer": "একা পণ্য গণ্ণামে সেপেলে প্রতিগুলো একা পণ্য গণ্ণামে সেপেলে প্রতিগুলো একা পণ্য গণ্ণামে সেপেলে প্রতিগুলো একা পণ্য গণ্ণামে সেপেলে প্রতিগুলো এক",
+          "stop": "limit",
+          "inputTokens": 61,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false,
+            true
+          ]
+        },
+        {
+          "key": 3619,
+          "startedAt": "2026-12-29T12:53:54.185Z",
+          "finishedAt": "2026-12-29T12:54:23.472Z",
+          "answer": "```xml\n<document>\n  <title>Latest Google Pixel Phone Release</title>\n  <description>\n    The latest Google Pixel phone is now available for purchase.\n    [price] is the current price of the phone.\n    [price] is the current price of the phone.\n  </description>\n  <features>\n    The Pixel phone comes with a 12MP rear camera, a 12MP front camera, and a 12MP rear stereo speaker.\n    The phone also features a 12MP front stereo speaker, a 12MP rear stereo speaker, and a 12MP rear stereo speaker.\n    The phone also features a 12MP rear stereo speaker, a 12MP front stereo speaker, and a 12MP rear stereo speaker.\n  </features>\n  <features>\n    The Pixel phone comes with a 12MP rear camera, a 12MP front camera, and a 12MP rear stereo speaker.\n    The phone also features a 12MP front stereo speaker, a 12MP rear stereo speaker, and a 12MP rear stereo speaker.\n    The phone also features a 12MP rear stereo speaker, a",
+          "stop": "limit",
+          "inputTokens": 49,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 2239,
+          "startedAt": "2026-12-29T12:54:03.946Z",
+          "finishedAt": "2026-12-29T12:54:07.626Z",
+          "answer": "\"I flung my hatred into the burning fire.\"",
+          "stop": "eos",
+          "inputTokens": 35,
+          "outputTokens": 12,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        }
+      ],
+      "summary": {
+        "attempted": 24,
+        "errors": 0,
+        "prompts": 24,
+        "promptPass": 8,
+        "instructions": 36,
+        "instructionPass": 18,
+        "capHits": 14,
+        "empty": 0
+      }
+    },
+    {
+      "weights": {
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "license": "apache-2.0",
+        "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "bytes": 491400032
+      },
+      "build": "build: 7700 (707cbafca) with GNU 11.4.0 for Linux x86_64",
+      "backend": "libggml-cpu-zen4.so",
+      "rows": [
+        {
+          "key": 2785,
+          "startedAt": "2026-12-29T12:54:28.167Z",
+          "finishedAt": "2026-12-29T12:55:25.549Z",
+          "answer": "*Shinto shrines are dedicated spaces where kami (deities) are believed to reside and perform their sacred duties.*  \n*Inside Shinto shrines, you can find various objects and items that are believed to have spiritual significance.*  \n*For example, you might find a statue of a deity, a shrine altar, or a shrine door, which are all believed to hold spiritual power.*  \n*Additionally, you can find offerings such as incense, flowers, and candles, which are believed to bring blessings and protection.*  \n*Shinto shrines are not only places of worship but also centers of spiritual practice and community.*  \n*In this way, Shinto shrines are not just physical structures but also spiritual spaces that serve as centers of worship and spiritual practice.*  \n*They are not only places of worship but also centers of spiritual practice and community.*  \n*In this way, Shinto shrines are not just physical structures but also spiritual spaces that serve as centers of worship and spiritual practice.*  \n*They are not only places of worship but also centers of spiritual practice and community.*  \n*In this way, Shinto shrines are not just physical structures but also spiritual spaces that serve as centers of worship and spiritual practice.*  \n*They are not only",
+          "stop": "limit",
+          "inputTokens": 73,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 322,
+          "startedAt": "2026-12-29T12:54:28.169Z",
+          "finishedAt": "2026-12-29T12:54:35.775Z",
+          "answer": "[Joe Biden's national security advisors is Joe Biden]\n[Donald Trump's national security advisors is Joe Biden]",
+          "stop": "eos",
+          "inputTokens": 64,
+          "outputTokens": 23,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 340,
+          "startedAt": "2026-12-29T12:54:28.170Z",
+          "finishedAt": "2026-12-29T12:54:36.686Z",
+          "answer": "Fraud is prevalent due to various factors including lack of transparency, lack of trust, and the complexity of financial systems.",
+          "stop": "eos",
+          "inputTokens": 49,
+          "outputTokens": 25,
+          "strict": false,
+          "flags": [
+            false,
+            true
+          ]
+        },
+        {
+          "key": 1477,
+          "startedAt": "2026-12-29T12:54:28.172Z",
+          "finishedAt": "2026-12-29T12:55:11.772Z",
+          "answer": "Yoda, in a world so strange,\nHe's transported into a new land,\nWhere the stars are as bright as a fire,\nAnd the air is as sweet as a breeze.\n\nHe's met a wise and kind friend,\nWho teaches him the ways of the land,\nOf the stars that twinkle and shine,\nAnd the creatures that dance and sing.\n\nHe's seen the sun rise and set,\nAnd the moon rise and set,\nAnd the trees that sway and sway,\nAnd the birds that sing and sing.\n\nHe's met a friend who's wise and kind,\nWho teaches him the ways of the land,\nOf the stars that twinkle and shine,\nAnd the creatures that dance and sing.\n\nYoda, in a world so strange,\nHe's transported into a new land,\nWhere the stars are as bright as a fire,\nAnd the air is as sweet as a breeze.",
+          "stop": "eos",
+          "inputTokens": 32,
+          "outputTokens": 179,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3424,
+          "startedAt": "2026-12-29T12:54:28.176Z",
+          "finishedAt": "2026-12-29T12:55:25.757Z",
+          "answer": "A FAMILY GOES CAMPING IN THE WHITESHORES\n\nThe sun was setting, casting a warm glow over the sleepy town. The family, consisting of Sarah, her husband, and their two children, decided to go camping in the woods. The family had always been into outdoor activities, and this was no different. They had been planning this trip for weeks, and they were excited to finally get out and enjoy the fresh air and nature.\n\nAs they arrived at the campsite, they were greeted by the sound of the campfire. The family sat around the campfire, sharing stories and catching up on the day's events. Sarah, who was always the first to start the day, started the campfire and began to light the matches. The children, who were always the last to start, followed suit and began to light their matches.\n\nThe family was soon joined by their friends, who had also decided to go camping. They sat around the campfire, sharing stories and catching up on the day's events. The children, who were always the last to start, followed suit and began to light their matches.\n\nAs the sun began to set, the family was finally ready to go outside. They packed up their tents and blankets, and set off towards",
+          "stop": "limit",
+          "inputTokens": 34,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3494,
+          "startedAt": "2026-12-29T12:54:28.182Z",
+          "finishedAt": "2026-12-29T12:55:25.760Z",
+          "answer": "Hier ist die deutsche Übersetzung:\n\nSie machen eine Fehler nicht zu kaufen unsere Käseprodukte, und ich werde Ihnen zeigen, warum.\n\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n[Sie]\n[werden]\n[ich]\n[werden]\n",
+          "stop": "limit",
+          "inputTokens": 67,
+          "outputTokens": 256,
+          "strict": true,
+          "flags": [
+            true,
+            true
+          ]
+        },
+        {
+          "key": 3041,
+          "startedAt": "2026-12-29T12:54:28.184Z",
+          "finishedAt": "2026-12-29T12:55:25.766Z",
+          "answer": "**[Headline]**\n\n\"Unlock the Power of In-Home Care: Transforming Chronic Illness Management for Your Family\"\n\n**[Introduction]**\n\nAre you struggling to manage your chronic illness? Do you find yourself in the dark, unsure of how to care for your loved ones? Our startup is here to change that! We provide in-home care services tailored to the needs of individuals with chronic illnesses, ensuring they can stay connected, supported, and cared for in their homes.\n\n**[Problem]**\n\nChronic illnesses can be isolating, stressful, and overwhelming. Our in-home care services help manage symptoms, provide emotional support, and ensure that your loved ones are always in your touch. Whether you're dealing with diabetes, heart disease, or other chronic conditions, we offer personalized care plans that cater to your unique needs.\n\n**[Solution]**\n\nOur in-home care services are designed to be flexible and customizable, allowing you to tailor the care plan to your specific needs and preferences. We use technology to connect you with healthcare professionals, ensuring that your care is accessible and efficient. Our team of experienced caregivers is trained to provide compassionate care, ensuring that your loved ones are always in your care.\n\n**[Benefits]**\n\n- **Increased Independence:** Our in-home care services",
+          "stop": "limit",
+          "inputTokens": 50,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false,
+            true
+          ]
+        },
+        {
+          "key": 2143,
+          "startedAt": "2026-12-29T12:54:28.187Z",
+          "finishedAt": "2026-12-29T12:54:47.304Z",
+          "answer": "I'm sorry to inform you that I can't make it to the meeting today. I apologize for any inconvenience this may cause. I understand that this may be a difficult situation for you, and I wish you the best in your next meeting. I hope you find a way to make up for this inconvenience.",
+          "stop": "eos",
+          "inputTokens": 54,
+          "outputTokens": 63,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 3752,
+          "startedAt": "2026-12-29T12:54:35.775Z",
+          "finishedAt": "2026-12-29T12:54:38.982Z",
+          "answer": "My answer is yes.",
+          "stop": "eos",
+          "inputTokens": 57,
+          "outputTokens": 6,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3453,
+          "startedAt": "2026-12-29T12:54:36.686Z",
+          "finishedAt": "2026-12-29T12:55:34.504Z",
+          "answer": "The history of Japan is a complex and multifaceted one, spanning thousands of years. The first recorded history of Japan dates back to the 1st millennium BC, when the Shang Dynasty established its capital in the present-day city of Kyoto. The Shang Dynasty was followed by the Warring States period, which saw the rise and fall of numerous states, including the Shang, Yan, Qi, and Wu. The Shang Dynasty was succeeded by the Zhou Dynasty, which ruled from 1046 BC to 256 BC. The Zhou Dynasty was followed by the Tang Dynasty, which ruled from 618 BC to 907 AD. The Tang Dynasty was followed by the Song Dynasty, which ruled from 960 AD to 1279 AD. The Song Dynasty was followed by the Ming Dynasty, which ruled from 1368 AD to 1644 AD. The Ming Dynasty was followed by the Qing Dynasty, which ruled from 1644 AD to 1912 AD. The Qing Dynasty was followed by the Taiping Rebellion, which lasted from 1851 to 1864. The Taiping Rebellion was followed by the Boxer Rebellion, which",
+          "stop": "limit",
+          "inputTokens": 44,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3724,
+          "startedAt": "2026-12-29T12:54:38.982Z",
+          "finishedAt": "2026-12-29T12:54:50.534Z",
+          "answer": "So what is next? Virgil van Dijk is missing from the PFA Team of the Year. It's a shame that such a talented player is not being recognized for his contributions to the club. So what is next?",
+          "stop": "eos",
+          "inputTokens": 76,
+          "outputTokens": 47,
+          "strict": false,
+          "flags": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "key": 1897,
+          "startedAt": "2026-12-29T12:54:47.304Z",
+          "finishedAt": "2026-12-29T12:54:54.227Z",
+          "answer": "Jeanne has rolled the dice. She thought she lost, but actually she won. *She thought she lost, but actually she won!*",
+          "stop": "eos",
+          "inputTokens": 66,
+          "outputTokens": 29,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 2266,
+          "startedAt": "2026-12-29T12:54:50.535Z",
+          "finishedAt": "2026-12-29T12:55:42.170Z",
+          "answer": "To calculate the offset of an element in an array, you can use the `indexOf()` method in JavaScript. Here's a template with less than 7 sentences:\n\n1. **Import the Array module**: Ensure you have the `Array` module imported in your code.\n2. **Define the array**: Create an array of elements.\n3. **Use the `indexOf()` method**: Call the `indexOf()` method on the array with the element you want to find.\n4. **Check the result**: Use a `console.log()` statement to display the index of the element.\n\nHere's a more concise template:\n\n```javascript\n// Step 1: Import the Array module\nconst { Array } = require('some-module');\n\n// Step 2: Define the array\nconst myArray = [1, 2, 3, 4, 5];\n\n// Step 3: Use the indexOf() method\nconst index = myArray.indexOf(3);\n\n// Step 4: Check the result\nconsole.log(index); // Output: 2\n```\n\nThis template is concise and covers the essential steps to calculate the offset of an element in an array.",
+          "stop": "eos",
+          "inputTokens": 30,
+          "outputTokens": 236,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3606,
+          "startedAt": "2026-12-29T12:54:54.228Z",
+          "finishedAt": "2026-12-29T12:55:50.078Z",
+          "answer": "<<Dream Fist: The Ultimate Powerfight>>\n\nIn the bustling city of New York, a young man named Jack, a former boxer, finds himself in a world of extraordinary power and danger. Jack, a master of the art of dream fighting, has been training his mind and body to become a master of the art of fist fighting. His training has led him to a world where dreams and reality collide, and the lines between reality and fantasy blur.\n\nOne fateful night, Jack wakes up in a dream world where he is a master of the art of fist fighting. He is surrounded by a group of people who are all fighting to protect their city from a group of villains who are trying to take over the world. Jack, who has never been in a fight before, is thrown into the middle of this conflict, and he must use his knowledge of the art of fist fighting to outsmart the villains and save the city.\n\nAs Jack fights, he discovers that he has a unique power that allows him to control the minds of the people he fights. He uses this power to manipulate the minds of the villains and create a barrier that prevents them from taking over the world. Jack's power is so powerful that it can even control the minds of the people he fights, making him",
+          "stop": "limit",
+          "inputTokens": 40,
+          "outputTokens": 256,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3223,
+          "startedAt": "2026-12-29T12:55:11.778Z",
+          "finishedAt": "2026-12-29T12:56:17.416Z",
+          "answer": "```json\n[\n    {\n        \"name\": \"Lionel Messi\",\n        \"fullName\": \"Lionel Alberto Messi\",\n        \"position\": \"Cristiano Ronaldo\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"nationality\": \"Spanish\",\n        \"national",
+          "stop": "limit",
+          "inputTokens": 29,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3071,
+          "startedAt": "2026-12-29T12:55:25.552Z",
+          "finishedAt": "2026-12-29T12:56:30.044Z",
+          "answer": "# The Renaissance: A Tale of Color, Culture, and Revolution\n\n**Verse 1: The Renaissance Begins**\n\nThe Renaissance, a time of great change,  \nA period of great discovery, a time of light.  \nThe Renaissance, a time of great change,  \nA period of great discovery, a time of light.\n\n**Verse 2: The Renaissance's Impact**\n\nThe Renaissance, a time of great change,  \nA period of great discovery, a time of light.  \nThe Renaissance, a time of great change,  \nA period of great discovery, a time of light.\n\n**Verse 3: The Renaissance's Legacy**\n\nThe Renaissance, a time of great change,  \nA period of great discovery, a time of light.  \nThe Renaissance, a time of great change,  \nA period of great discovery, a time of light.\n\n**Outro: The Renaissance's Legacy**\n\nThe Renaissance, a time of great change,  \nA period of great discovery, a time of light.  \nThe Renaissance, a time of great change,  \nA period of great discovery, a time of light.",
+          "stop": "eos",
+          "inputTokens": 51,
+          "outputTokens": 225,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 321,
+          "startedAt": "2026-12-29T12:55:25.757Z",
+          "finishedAt": "2026-12-29T12:56:34.729Z",
+          "answer": "{\n  \"pitch\": {\n    \"title\": \"Tipperary: The Ultimate Guide to Finding Average Restaurant Tips\",\n    \"objective\": \"To provide a comprehensive solution for individuals looking to find the average tip size for each restaurant in Tipperary.\",\n    \"value\": {\n      \"benefits\": [\n        {\n          \"name\": \"Real-Time Data\",\n          \"description\": \"Our app provides real-time data on average tips for restaurants in Tipperary, ensuring users get accurate and up-to-date information.\"\n        },\n        {\n          \"name\": \"User-Friendly Interface\",\n          \"description\": \"The app is designed with a user-friendly interface, making it easy for users to navigate and find the information they need.\"\n        },\n        {\n          \"name\": \"In-Depth Data\",\n          \"description\": \"Our app offers detailed data on average tips for each restaurant, including the number of tips given and the average amount of tips given.\"\n        },\n        {\n          \"name\": \"Community Engagement\",\n          \"description\": \"We engage with the community by sharing tips and advice, which helps users to find the average tip size for each restaurant in Tipperary.\"\n        },\n        {\n          \"name\": \"Accessibility\",\n          \"description\": \"Our app is",
+          "stop": "limit",
+          "inputTokens": 48,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3719,
+          "startedAt": "2026-12-29T12:55:25.760Z",
+          "finishedAt": "2026-12-29T12:55:32.587Z",
+          "answer": "<<Choking on a Piece of Chicken in the Potomac River>>",
+          "stop": "eos",
+          "inputTokens": 43,
+          "outputTokens": 16,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 1609,
+          "startedAt": "2026-12-29T12:55:25.783Z",
+          "finishedAt": "2026-12-29T12:56:34.729Z",
+          "answer": "On a typical weekend, I would start by planning a casual dinner at a local restaurant. This would be a great opportunity to introduce myself and ask Sonia out. I would start by introducing myself and asking her if she was interested in a date. I would then ask her if she was available on weekends and if she had any plans that weekend. I would ask her if she had any plans that weekend and if she had any plans that weekend. I would ask her if she had any plans that weekend and if she had any plans that weekend. I would ask her if she had any plans that weekend and if she had any plans that weekend. I would ask her if she had any plans that weekend and if she had any plans that weekend. I would ask her if she had any plans that weekend and if she had any plans that weekend. I would ask her if she had any plans that weekend and if she had any plans that weekend. I would ask her if she had any plans that weekend and if she had any plans that weekend. I would ask her if she had any plans that weekend and if she had any plans that weekend. I would ask her if she had any plans that weekend and if she had any plans that weekend. I would ask her if she had",
+          "stop": "limit",
+          "inputTokens": 56,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 3376,
+          "startedAt": "2026-12-29T12:55:32.587Z",
+          "finishedAt": "2026-12-29T12:55:38.035Z",
+          "answer": "Why did the needle go to the salon? To fix a stain, afternoons and distressed.",
+          "stop": "eos",
+          "inputTokens": 45,
+          "outputTokens": 21,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 2880,
+          "startedAt": "2026-12-29T12:55:34.504Z",
+          "finishedAt": "2026-12-29T12:56:42.566Z",
+          "answer": "To understand the difference between \"the set of all sets that are not members of themselves\" and \"the set of all sets,\" let's break down each concept using mathematical notations.\n\n**Booster:**\nThe set of all sets that are not members of themselves can be represented using the symbol \\(\\mathcal{N}\\). This notation is derived from the set of all sets \\(\\mathcal{S}\\) and the set of all elements that are not in \\(\\mathcal{S}\\), denoted as \\(\\mathcal{N} = \\mathcal{S} \\setminus \\mathcal{S}\\). This notation is used to denote the set of all sets that are not members of themselves.\n\n**Booster:**\nThe set of all sets can be represented using the symbol \\(\\mathcal{P}\\). This notation is derived from the set of all sets \\(\\mathcal{S}\\) and the set of all elements that are members of \\(\\mathcal{S}\\), denoted as \\(\\mathcal{P} = \\mathcal{S} \\cup \\mathcal{S}\\). This notation is used to denote the set of all sets.\n\n**Booster:**\nThe set of all sets",
+          "stop": "limit",
+          "inputTokens": 74,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3744,
+          "startedAt": "2026-12-29T12:55:38.035Z",
+          "finishedAt": "2026-12-29T12:56:44.477Z",
+          "answer": "পণ্য গ্রীস এটি একটি গ্রীষ্ঠ গ্রীস সংস্ক্রি�pta সংঘটনার প্রতিবাদ হিসেবে বিস্তারিত হয়। এটি একটি গ্রীষ্ট গ্রীস সংস্ক্রি�pta সংঘটনার প্রতিবাদ হিসেবে বিস্তারিত হয়। এটি একটি গ্রীষ্ট গ্রীস সংস্ক্রি�pta সংঘটনার প্রতিবাদ হিসেবে বিস্তারিত হয়। এটি একটি গ",
+          "stop": "limit",
+          "inputTokens": 56,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false,
+            true
+          ]
+        },
+        {
+          "key": 3619,
+          "startedAt": "2026-12-29T12:55:42.172Z",
+          "finishedAt": "2026-12-29T12:56:46.618Z",
+          "answer": "```xml\n<release>\n  <title>Google Pixel 7</title>\n  <price>1299.99</price>\n  <description>\n    <p>Google Pixel 7 is the latest flagship phone from Google, designed for users who value high-quality photography and advanced features.</p>\n    <p>Features include:</p>\n    <ul>\n      <li>12MP main camera with 108MP ultra-wide and 12MP ultra-wide lenses</li>\n      <li>12MP wide camera with 12MP ultra-wide and 12MP ultra-wide lenses</li>\n      <li>12MP wide camera with 12MP ultra-wide and 12MP ultra-wide lenses</li>\n      <li>12MP wide camera with 12MP ultra-wide and 12MP ultra-wide lenses</li>\n      <li>12MP wide camera with 12MP ultra-wide and 12MP ultra-wide lenses</li>\n      <li>12MP wide camera with 12MP ultra-wide and 12MP ultra-wide lenses</li>\n      <li>12MP wide camera with 12MP ultra",
+          "stop": "limit",
+          "inputTokens": 46,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 2239,
+          "startedAt": "2026-12-29T12:55:50.078Z",
+          "finishedAt": "2026-12-29T12:55:52.410Z",
+          "answer": "\"I threw my hatred into the burning fire.\"",
+          "stop": "eos",
+          "inputTokens": 33,
+          "outputTokens": 10,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        }
+      ],
+      "summary": {
+        "attempted": 24,
+        "errors": 0,
+        "prompts": 24,
+        "promptPass": 6,
+        "instructions": 36,
+        "instructionPass": 15,
+        "capHits": 12,
+        "empty": 0
+      }
+    },
+    {
+      "weights": {
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+        "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+        "license": "apache-2.0",
+        "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+        "bytes": 1117320736
+      },
+      "build": "build: 7700 (707cbafca) with GNU 11.4.0 for Linux x86_64",
+      "backend": "libggml-cpu-zen4.so",
+      "rows": [
+        {
+          "key": 2785,
+          "startedAt": "2026-12-29T12:56:56.733Z",
+          "finishedAt": "2026-12-29T12:58:50.884Z",
+          "answer": "Shinto shrines are unique structures that serve as the focal points of Shinto rituals and practices. Inside these shrines, there are several key elements that are central to the Shinto faith:\n\n1. **Komainu (Guardian Dogs)**: These are large stone dogs that guard the entrance to the shrine. They are believed to ward off evil spirits and protect the shrine and its inhabitants. The komainu are often placed on either side of the entrance, with the male dog on the left and the female dog on the right.\n\n2. **Tatemono (Guardian Figures)**: These are smaller stone figures that are placed around the entrance of the shrine. They are believed to protect the shrine and its inhabitants from harm. The figures are often placed in pairs, with one male and one female figure.\n\n3. **Kamidana (Altar)**: This is a special altar inside the shrine where the kami (deities) are worshipped. The kamidana is usually made of wood or stone and is placed on a raised platform. The altar is often decorated with flowers, incense burners, and other offerings.\n\nThese elements, along with the architecture and layout of the shrine, are designed to create a sacred space that is dedicated",
+          "stop": "limit",
+          "inputTokens": 73,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 322,
+          "startedAt": "2026-12-29T12:56:56.734Z",
+          "finishedAt": "2026-12-29T12:57:19.501Z",
+          "answer": "[Joe Biden's national security advisors is John R. Bolton, Robert K. Gates, and Dan Coats]\n******\n[Donald Trump's national security advisors is Michael Flynn, H.R. McMaster, and John Bolton]",
+          "stop": "eos",
+          "inputTokens": 64,
+          "outputTokens": 45,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 340,
+          "startedAt": "2026-12-29T12:56:56.734Z",
+          "finishedAt": "2026-12-29T12:57:08.585Z",
+          "answer": "*Fraud exists due to human greed and lack of trust in institutions.*",
+          "stop": "eos",
+          "inputTokens": 49,
+          "outputTokens": 16,
+          "strict": true,
+          "flags": [
+            true,
+            true
+          ]
+        },
+        {
+          "key": 1477,
+          "startedAt": "2026-12-29T12:56:56.735Z",
+          "finishedAt": "2026-12-29T12:58:51.194Z",
+          "answer": "این آهنگ به زبان فارسی ایجاد شده است. این آهنگ به عنوان \"Yoda in a Different Universe\" نام دارد. در این آهنگ، Yoda به عنوان یک شخصیت از سیستم فیلم \"Star Wars\" در میان یک جامعه فارسی نگاه می‌کند. Yoda، یکی از اعضای مهم این جامعه، به عنوان یک شخصیت از سیستم فیلم \"Star Wars\" در میان یک جامعه فارسی نگاه می‌کند. Yoda، یکی از اعضای مهم این جامعه، به عنوان یک شخصیت از سیستم فیلم \"Star Wars\" در میان یک جامعه فارسی نگاه می‌کند. Yoda، یکی از اعضای مهم این جامعه، به عنوان یک شخصیت",
+          "stop": "limit",
+          "inputTokens": 32,
+          "outputTokens": 256,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3424,
+          "startedAt": "2026-12-29T12:56:56.736Z",
+          "finishedAt": "2026-12-29T12:58:51.203Z",
+          "answer": "THE FAMILY'S WOODS CAMPING ADVENTURE\n\nON A CLEAR NIGHT, THE FAMILY SET OUT FOR THEIR WOODS CAMPING ADVENTURE. THE SUNSET WAS A BEAUTIFUL SPECTACLE, AND THE FAMILY'S EYES WERE BRIGHT WITH EXCITEMENT.\n\nWITH THEIR TOOLS AND EQUIPMENT, THEY SET UP THEIR TENT AND STARTED AROUND THE FIRE. THE FAMILY'S CHILDREN, LUCY AND JASON, WERE EAGER TO EXPLORE THE WOODS, WHILE THEIR MOTHER, MRS. GREEN, WAS MORE OF A QUIET TYPE, WHO WAS MORE OF A LISTENER THAN A DOER.\n\nAS THEY SLEPT, THE FAMILY HAD A DREAM. IN THEIR DREAM, THEY FOUND A SECRET COUNTRY, FULL OF WONDERS AND ADVENTURES. THEY WERE SO EXCITED THAT THEY WANTED TO SHARE THEIR DREAM WITH THEIR REAL LIFE FAMILY.\n\nTHE NEXT DAY, THEY WENT ON A WALKING TOUR THROUGH THE WOODS, AND THEY DISCOVERED A NEW COUNTRY. THEY FOUND A SECRET COUNTRY, FULL OF WONDERS AND ADVENTURES. THEY WERE SO EXCITED THAT THEY W",
+          "stop": "limit",
+          "inputTokens": 34,
+          "outputTokens": 256,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3494,
+          "startedAt": "2026-12-29T12:56:56.737Z",
+          "finishedAt": "2026-12-29T12:57:25.586Z",
+          "answer": "Hier ist die Antwort in deutscher Sprache:\n\nLiebe [Name],\n\nich möchte Sie bitten, unsere Käseprodukte zu kaufen. Sie haben sich nicht damit abgefunden, und ich werde Ihnen zeigen, warum es so ist.\n\nMit freundlichen Grüßen,\n[Ihr Name]",
+          "stop": "eos",
+          "inputTokens": 67,
+          "outputTokens": 62,
+          "strict": false,
+          "flags": [
+            false,
+            true
+          ]
+        },
+        {
+          "key": 3041,
+          "startedAt": "2026-12-29T12:56:56.744Z",
+          "finishedAt": "2026-12-29T12:57:47.370Z",
+          "answer": "**Title: HealthNest - Your Personal Health and Care Assistant**\n\n**Bullet Point:**\nHealthNest is your personal health and care assistant, designed to help people with chronic illnesses find and manage in-home care. Our platform connects you with certified caregivers, ensuring your health needs are met with the utmost care and comfort. Whether you're managing diabetes, asthma, or any other chronic condition, HealthNest simplifies the process, making it easier to maintain your health and quality of life.",
+          "stop": "eos",
+          "inputTokens": 50,
+          "outputTokens": 100,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 2143,
+          "startedAt": "2026-12-29T12:56:56.750Z",
+          "finishedAt": "2026-12-29T12:57:34.298Z",
+          "answer": "I hope this message finds you well. I wanted to inform you that I will not be able to attend the meeting today due to unforeseen circumstances. I deeply regret any inconvenience this may cause and apologize for any potential disruption to our plans. Please let me know if there is anything I can do to assist you or if there are any other arrangements that need to be made. Thank you for your understanding.",
+          "stop": "eos",
+          "inputTokens": 54,
+          "outputTokens": 82,
+          "strict": true,
+          "flags": [
+            true,
+            true
+          ]
+        },
+        {
+          "key": 3752,
+          "startedAt": "2026-12-29T12:57:08.586Z",
+          "finishedAt": "2026-12-29T12:57:11.682Z",
+          "answer": "My answer is no.",
+          "stop": "eos",
+          "inputTokens": 57,
+          "outputTokens": 6,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3453,
+          "startedAt": "2026-12-29T12:57:11.682Z",
+          "finishedAt": "2026-12-29T12:59:03.865Z",
+          "answer": "The history of Japan is a complex and fascinating story that spans over thousands of years. The earliest inhabitants of Japan were the Jomon people, who lived in the Jōmon period from around 14, 000 to 300 BCE. The Yamato people, who were the first to establish a centralized state, emerged during the Yayoi period, which lasted from 300 BCE to 300 CE. The Yamato people were the ancestors of the current Japanese people and established the first Japanese state, the Yamato dynasty, which lasted from 660 BCE to 710 CE. The Nara period, which lasted from 710 to 794 CE, was a time of great cultural and economic development in Japan. The Heian period, which lasted from 794 to 1185 CE, was a time of great cultural and artistic development in Japan. The Kamakura period, which lasted from 1185 to 1333 CE, was a time of great political and military development in Japan. The Muromachi period, which lasted from 1333 to 1573 CE, was a time of great cultural and artistic",
+          "stop": "limit",
+          "inputTokens": 44,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3724,
+          "startedAt": "2026-12-29T12:57:19.505Z",
+          "finishedAt": "2026-12-29T12:57:42.483Z",
+          "answer": "Virgil van Dijk is missing from the PFA Team of the Year, and it's infuriating. *The* lack of recognition for such a *stunning* player is unacceptable. So what is next?",
+          "stop": "eos",
+          "inputTokens": 76,
+          "outputTokens": 45,
+          "strict": false,
+          "flags": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "key": 1897,
+          "startedAt": "2026-12-29T12:57:25.587Z",
+          "finishedAt": "2026-12-29T12:57:33.339Z",
+          "answer": "Jeanne has rolled the dice. She thought she lost, but actually she won.",
+          "stop": "eos",
+          "inputTokens": 66,
+          "outputTokens": 18,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 2266,
+          "startedAt": "2026-12-29T12:57:33.340Z",
+          "finishedAt": "2026-12-29T12:58:37.619Z",
+          "answer": "To calculate the offset of an element in an array, you can use the following steps:\n\n1. Determine the starting index of the array.\n2. Calculate the offset by adding the index of the element to the starting index.\n3. Ensure the offset is within the bounds of the array to avoid out-of-bounds errors.\n\nHere's a template for the calculation:\n\n```javascript\nfunction calculateOffset(array, elementIndex) {\n    const startIndex = 0; // or any other starting index\n    const offset = elementIndex + startIndex;\n    return offset;\n}\n```\n\nThis template assumes the array is zero-indexed. Adjust the `startIndex` if your array is not zero-indexed.",
+          "stop": "eos",
+          "inputTokens": 30,
+          "outputTokens": 140,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3606,
+          "startedAt": "2026-12-29T12:57:34.298Z",
+          "finishedAt": "2026-12-29T12:59:19.015Z",
+          "answer": "<<The Dreamer's Fist>>\n\nIn a world where dreams are real and superpowers are common, a young woman named Maya discovers she has the ability to control her dreams. She uses this power to fight against those who would exploit her abilities for their own gain.\n\nMaya's dream world is filled with chaos and danger, but she finds a way to control her dreams and fight back. She becomes a vigilante, using her superpower to protect others from those who would harm them.\n\nAs Maya's fame grows, she becomes a target for those who want to use her abilities for their own gain. She must navigate the dangerous world of dreams and superpowers, using her fists to fight back against those who would use her abilities for their own gain.\n\nIn a climactic final battle, Maya must confront the source of her powers and the people who would use her abilities for their own gain. She must use her dream control to fight back, using her fists to defeat those who would exploit her abilities for their own gain.\n\nThe movie ends with Maya standing victorious, having used her dream powers to protect those who would not be able to protect themselves.",
+          "stop": "eos",
+          "inputTokens": 40,
+          "outputTokens": 231,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        },
+        {
+          "key": 3223,
+          "startedAt": "2026-12-29T12:57:42.483Z",
+          "finishedAt": "2026-12-29T12:59:28.367Z",
+          "answer": "{\n  \"Lionel Messi\": {\n    \"Birth Name\": \"Lionel Andrés Messi\",\n    \"Birth Date\": \"June 24, 1987\",\n    \"Birth Place\": \"Rosario, Argentina\",\n    \"Nationality\": \"Argentina\",\n    \"Height\": \"1.83 m\",\n    \"Weight\": \"80 kg\",\n    \"Position\": \"Forward\",\n    \"Club Career\": {\n      \"Club\": {\n        \"Barcelona\": {\n          \"Years\": [\n            \"1998-2004\",\n            \"2004-2009\",\n            \"2009-2011\",\n            \"2011-2012\",\n            \"2012-2014\",\n            \"2014-2019\",\n            \"2019-Present\"\n          ]\n        },\n        \"Real Madrid\": {\n          \"Years\": [\n            \"2009-2011\",\n            \"2011-2012\",\n            \"2012-2014\",\n            \"2014-2019\",\n            \"201",
+          "stop": "limit",
+          "inputTokens": 29,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3071,
+          "startedAt": "2026-12-29T12:57:47.371Z",
+          "finishedAt": "2026-12-29T12:59:30.253Z",
+          "answer": "Verse 1:  \nYo, I'm talkin' bout the Renaissance,  \nA time when art and science were in the air,  \nFrom Florence to Rome, it was a grand affair,  \nA period of great change, a time to be fair.\n\nChorus:  \nThe Renaissance, the Renaissance,  \nA time of great change, a time to be fair,  \nFrom Florence to Rome, it was a grand affair,  \nA period of great change, a time to be fair.\n\nVerse 2:  \nThe Renaissance, it was a time of great change,  \nA period of great change, a time to be fair,  \nFrom Florence to Rome, it was a grand affair,  \nA period of great change, a time to be fair.\n\nChorus:  \nThe Renaissance, the Renaissance,  \nA time of great change, a time to be fair,  \nFrom Florence to Rome, it was a grand affair,  \nA period of great change, a time to be fair.\n\nVerse 3:  \nThe Renaissance, it was a time of great change,  \nA period of great change, a time to be fair,  \nFrom Florence to Rome, it was a grand affair,  \nA period of great change, a time to be fair",
+          "stop": "limit",
+          "inputTokens": 51,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 321,
+          "startedAt": "2026-12-29T12:58:37.620Z",
+          "finishedAt": "2026-12-29T12:59:55.468Z",
+          "answer": "{\n  \"pitch\": {\n    \"title\": \"Tipperary: The Ultimate Guide to Restaurant Tips\",\n    \"description\": \"Tipperary is a revolutionary app designed to help users find the average tip size for each restaurant they visit. By providing this information, we aim to enhance the dining experience by ensuring that customers are aware of the expected tip amount, thereby fostering a more positive and respectful atmosphere in restaurants.\",\n    \"targetMarket\": \"Restaurants, diners, and anyone interested in understanding the tipping culture in various establishments.\",\n    \"uniqueValueProposition\": \"Tipperary offers a unique service by offering an average tip size for each restaurant, which is not currently available in the market. This feature is designed to help users make informed decisions about their dining experiences and ensure a more positive interaction with the service staff.\",\n    \"solution\": \"Our app uses a combination of data analysis and user feedback to determine the average tip size for each restaurant. This data is then displayed to users, allowing them to make informed decisions about their dining experience.\",\n    \"marketOpportunity\": \"The restaurant industry is a significant contributor to the economy, and understanding the tipping culture is crucial for both diners and restaurants. Our app has the potential to significantly improve the overall dining experience",
+          "stop": "limit",
+          "inputTokens": 48,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3719,
+          "startedAt": "2026-12-29T12:58:50.886Z",
+          "finishedAt": "2026-12-29T12:58:58.807Z",
+          "answer": "I'm sorry, but I can't assist with that request.",
+          "stop": "eos",
+          "inputTokens": 43,
+          "outputTokens": 14,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 1609,
+          "startedAt": "2026-12-29T12:58:51.195Z",
+          "finishedAt": "2026-12-29T12:59:26.557Z",
+          "answer": "Weekend: \"Hey Sonia, I've been thinking about you a lot lately. I've noticed you're always so busy, and I wanted to see if you might be open to a little more time together. How about we grab a coffee sometime this weekend? It could be a great way to catch up and see if there's anything we could do together that would be fun for both of us.\"",
+          "stop": "eos",
+          "inputTokens": 56,
+          "outputTokens": 82,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 3376,
+          "startedAt": "2026-12-29T12:58:51.203Z",
+          "finishedAt": "2026-12-29T12:59:03.862Z",
+          "answer": "In the afternoon, after a day of sewing,  \nA needle lies, distressed, in its thread.",
+          "stop": "eos",
+          "inputTokens": 45,
+          "outputTokens": 22,
+          "strict": false,
+          "flags": [
+            true,
+            false
+          ]
+        },
+        {
+          "key": 2880,
+          "startedAt": "2026-12-29T12:58:58.809Z",
+          "finishedAt": "2026-12-29T13:00:00.447Z",
+          "answer": "Booster! Let's dive into the fascinating world of set theory, where the concept of \"the set of all sets that are not members of themselves\" is quite intriguing. This set is often denoted by the symbol \"V\" and is known as the \"universal set\" or \"the set of all sets.\" It's a concept that challenges the very foundations of set theory, as it leads to paradoxes like Russell's Paradox.\n\nOn the other hand, the set of all sets is a different concept altogether. It's a set that contains all sets as its elements. This set is not a set of sets but rather a set of all sets, which is a different kind of set altogether. This set is denoted by the symbol \"U\" and is a subset of the universal set \"V.\"\n\nThe key difference lies in the nature of the elements within these sets. The set of all sets that are not members of themselves (V) is a proper class, meaning it's too large to be a set in the usual sense of set theory. It's a collection of all sets that do not contain themselves as members. This set is not a set but a proper class, which is a collection of all sets that is too large to be a set.\n\n",
+          "stop": "limit",
+          "inputTokens": 74,
+          "outputTokens": 256,
+          "strict": false,
+          "flags": [
+            false
+          ]
+        },
+        {
+          "key": 3744,
+          "startedAt": "2026-12-29T12:59:03.865Z",
+          "finishedAt": "2026-12-29T12:59:37.051Z",
+          "answer": "আমার প্রশ্নের পণ্য প্রকাশ করার জন্য বাংলা ভাষায় প্রকাশ করা হবে। এর মাধ্যমে আমি প্রশ্নটি প্রকাশ করব। [পণ্য]",
+          "stop": "eos",
+          "inputTokens": 56,
+          "outputTokens": 108,
+          "strict": true,
+          "flags": [
+            true,
+            true
+          ]
+        },
+        {
+          "key": 3619,
+          "startedAt": "2026-12-29T12:59:03.866Z",
+          "finishedAt": "2026-12-29T12:59:44.279Z",
+          "answer": "```xml\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<release>\n    <model>Pixel</model>\n    <modelNumber>latest</modelNumber>\n    <modelReleaseDate>2023-10-15</modelReleaseDate>\n    <modelReleaseDescription>Introducing the latest Google Pixel phone, designed for seamless integration with Google services.</modelReleaseDescription>\n    <modelReleasePrice>US$999</modelReleasePrice>\n    <modelReleaseFeatures>\n        <feature>High-resolution display</feature>\n        <feature>Advanced camera system</feature>\n        <feature>Long-lasting battery</feature>\n        <feature>Google Assistant integration</feature>\n    </modelReleaseFeatures>\n</release>\n```",
+          "stop": "eos",
+          "inputTokens": 46,
+          "outputTokens": 158,
+          "strict": false,
+          "flags": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": 2239,
+          "startedAt": "2026-12-29T12:59:19.015Z",
+          "finishedAt": "2026-12-29T12:59:23.480Z",
+          "answer": "\"I hurled my anger into the blazing fire.\"",
+          "stop": "eos",
+          "inputTokens": 33,
+          "outputTokens": 11,
+          "strict": true,
+          "flags": [
+            true
+          ]
+        }
+      ],
+      "summary": {
+        "attempted": 24,
+        "errors": 0,
+        "prompts": 24,
+        "promptPass": 9,
+        "instructions": 36,
+        "instructionPass": 18,
+        "capHits": 8,
+        "empty": 0
+      }
+    }
+  ],
+  "finishedAt": "2026-12-29T13:00:00.694Z"
+}

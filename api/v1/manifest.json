@@ -1,0 +1,74 @@
+{
+  "rights": {
+    "url": "rights.json",
+    "sha256": "c570318a9c9c9511505d23a45db8a947e51a64afe70aee5fd26f134ef54cccdb",
+    "bytes": 25239
+  },
+  "ifeval": {
+    "url": "ifeval.json",
+    "sha256": "409044416c11d83453ab761c8ccb7cffc404aa595cb2acaf8885e3bfe18016be",
+    "bytes": 113662,
+    "measuredAt": "2026-12-29T12:51:21.036Z",
+    "models": 4,
+    "promptsPerModel": 24,
+    "instructionsPerModel": 36,
+    "attempts": 96,
+    "errors": 0,
+    "capHits": 49,
+    "leaderboardComparable": false
+  },
+  "cpu": {
+    "url": "cpu.json",
+    "sha256": "0e3956f9373eb475811af168c6e31fb248aa3aee189d7f4b380daed7168ffa52",
+    "bytes": 44875,
+    "measuredAt": "2026-12-29T10:07:09.181Z",
+    "models": 3,
+    "samples": 72
+  },
+  "benchmarks": {
+    "url": "benchmarks.json",
+    "schema": "benchmarks.schema.json",
+    "sha256": "4f7fc88a143736576ee41f07b33ea024b12c6bb7419443b50388731b867b0598",
+    "bytes": 250505,
+    "suites": 2,
+    "evaluations": 301,
+    "observations": 4817,
+    "linkedModelReferences": 121,
+    "linkedDeployments": 5737,
+    "advertisedRates": 0
+  },
+  "measurements": {
+    "url": "measurements.json",
+    "sha256": "dbe0318d66af1cae3b21ae9774742fbb93fb701127b94171c47f9a10ab606a74",
+    "bytes": 13361,
+    "start": "2026-12-22",
+    "end": "2026-12-28",
+    "routes": 18,
+    "attempts": 2520,
+    "valid": 829,
+    "reported": 801,
+    "measuredRoutes": 10
+  },
+  "version": "1.0.0",
+  "revision": "0e5f71c342cc7a98e690c5fbc97e7b3b4b126dca3e93e0c8407791437f147484",
+  "asOf": "2026-12-29T16:12:05.000Z",
+  "url": "index.json",
+  "schema": "schema.json",
+  "sha256": "841311736d93b27e6871e6c120c2eec87f9cdde2d557050d78c8f22a0a53dce3",
+  "bytes": 7893496,
+  "sources": 3,
+  "providers": 333,
+  "models": 1827,
+  "deployments": 10908,
+  "conflicts": 0,
+  "known": {
+    "freeTier": 0,
+    "context": 10731,
+    "maxOutput": 10229,
+    "inputUsd": 10428,
+    "outputUsd": 10428,
+    "quality": 0,
+    "tokensPerSecond": 10,
+    "ttftMs": 10
+  }
+}

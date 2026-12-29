@@ -1,0 +1,1 @@
+import{Q as e,Y as t,Z as n,_t as r,ft as i}from"./chunks/framework.DcTjELjE.js";var a=JSON.parse(`{"title":"CPU measurements","description":"","frontmatter":{},"headers":[],"relativePath":"cpu.md","filePath":"cpu.md"}`),o=Object.assign({name:`cpu.md`},{__name:`cpu.md`,setup(a){return(a,o)=>(i(),n(`div`,null,[(i(),t(r(e("",16))))]))}});export{a as __pageData,o as default};

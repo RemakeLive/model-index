@@ -1,0 +1,1 @@
+import{Q as e,Y as t,Z as n,_t as r,ft as i}from"./chunks/framework.DcTjELjE.js";var a=JSON.parse(`{"title":"Static API","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}`),o=Object.assign({name:`index.md`},{__name:`index.md`,setup(a){return(a,o)=>(i(),n(`div`,null,[(i(),t(r(e("",15))))]))}});export{a as __pageData,o as default};
